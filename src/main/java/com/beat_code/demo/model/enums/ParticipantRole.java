@@ -1,0 +1,6 @@
+package com.beat_code.demo.model.enums;
+
+public enum ParticipantRole {
+    COLLABORATOR,
+    CONTESTANT
+}
