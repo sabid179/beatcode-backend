@@ -15,23 +15,12 @@ public class Collaborator {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
+    private Integer id;
     @Enumerated(EnumType.STRING)
     private ResourceType resourceType;
-
-    @ManyToOne
-    @JoinColumn(name = "problem_id")
-    private Problem problem;
-
-    @ManyToOne
-    @JoinColumn(name = "contest_id")
-    private Contest contest;
-
-    @ManyToOne
-    @JoinColumn(name = "collaborator_id", nullable = false)
-    private User collaborator;
-
+    private Integer problemId;
+    private Integer contestId;
+    private Integer collaboratorId;
     @Enumerated(EnumType.STRING)
     private CollaboratorStatus status;
 }
