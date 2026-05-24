@@ -7,8 +7,7 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface CollaboratorRepository extends JpaRepository<Collaborator,Integer> {
-    List<Collaborator> findByProblemId(Integer problemId);
-
-    List<Collaborator> findByContestId(Integer contestId);
+public interface CollaboratorRepository extends JpaRepository<Collaborator, Long> {
+    List<Collaborator> findByProblem_Id(Long problemId);
+    List<Collaborator> findByContest_Id(Long contestId);
 }
