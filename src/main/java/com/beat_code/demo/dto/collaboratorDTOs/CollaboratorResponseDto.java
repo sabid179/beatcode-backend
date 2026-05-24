@@ -1,4 +1,4 @@
-package com.beat_code.demo.dto.CollaboratorDTOs;
+package com.beat_code.demo.dto.collaboratorDTOs;
 
 import com.beat_code.demo.model.Collaborator;
 import com.beat_code.demo.model.Contest;
@@ -24,13 +24,13 @@ public class CollaboratorResponseDto {
     private CollaboratorStatus status;
 
     public static CollaboratorResponseDto fromCollaborator(Collaborator collaborator) {
-        CollaboratorResponseDto response = new CollaboratorResponseDto();
-        response.id = collaborator.getId();
-        response.resourceType = collaborator.getResourceType();
-        response.problem = collaborator.getProblem();
-        response.contest = collaborator.getContest();
-        response.collaborator = collaborator.getCollaborator();
-        response.status = collaborator.getStatus();
-        return response;
+        CollaboratorResponseDto responseDto = new CollaboratorResponseDto();
+        responseDto.id = collaborator.getId();
+        responseDto.resourceType = collaborator.getResourceType();
+        responseDto.problem = collaborator.getProblem();
+        responseDto.contest = collaborator.getContest();
+        responseDto.collaborator = collaborator.getCollaborator();
+        responseDto.status = collaborator.getStatus();
+        return responseDto;
     }
 }

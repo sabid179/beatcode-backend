@@ -1,7 +1,7 @@
 package com.beat_code.demo.controller;
 
-import com.beat_code.demo.dto.CollaboratorDTOs.CollaboratorRequestDto;
-import com.beat_code.demo.dto.CollaboratorDTOs.CollaboratorResponseDto;
+import com.beat_code.demo.dto.collaboratorDTOs.CollaboratorRequestDto;
+import com.beat_code.demo.dto.collaboratorDTOs.CollaboratorResponseDto;
 
 import com.beat_code.demo.model.enums.CollaboratorStatus;
 import com.beat_code.demo.model.enums.ResourceType;
