@@ -1,9 +1,13 @@
 package com.beat_code.demo.controller;
 
-import com.beat_code.demo.dto.CollaboratorDto;
-import com.beat_code.demo.model.Collaborator;
+import com.beat_code.demo.dto.CollaboratorDTOs.CollaboratorRequestDto;
+import com.beat_code.demo.dto.CollaboratorDTOs.CollaboratorResponseDto;
+
+import com.beat_code.demo.model.enums.CollaboratorStatus;
 import com.beat_code.demo.model.enums.ResourceType;
+
 import com.beat_code.demo.service.CollaboratorService;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -21,30 +25,38 @@ public class CollaboratorController {
     }
 
     @PostMapping
-    public ResponseEntity<CollaboratorDto> addCollaborator(@RequestBody CollaboratorDto collaboratorDto) {
-        CollaboratorDto response = collaboratorService.addCollaborator(collaboratorDto);
+    public ResponseEntity<CollaboratorResponseDto> addCollaborator(@RequestBody CollaboratorRequestDto collaboratorRequestDto) {
+        CollaboratorResponseDto response = collaboratorService.addCollaborator(collaboratorRequestDto);
         return ResponseEntity.ok(response);
     }
 
     @GetMapping
-    public ResponseEntity<List<Collaborator>> getCollaborators(
+    public ResponseEntity<List<CollaboratorResponseDto>> getCollaborators(
             @RequestParam(required = false) ResourceType resourceType,
-            @RequestParam(required = false) Integer problemId,
-            @RequestParam(required = false) Integer contestId
+            @RequestParam(required = false) Long problemId,
+            @RequestParam(required = false) Long contestId
     ) {
-        List<Collaborator> result =
+        List<CollaboratorResponseDto> result =
                 collaboratorService.getAllCollaborators(resourceType, problemId, contestId);
+
+        if (result == null || result.isEmpty()) {
+            return ResponseEntity.ok(List.of());
+        }
+
         return ResponseEntity.ok(result);
     }
 
     @PatchMapping("/{id}")
-    public ResponseEntity<Collaborator> updateStatus(
-            @PathVariable Integer id,
+    public ResponseEntity<CollaboratorResponseDto> updateStatus(
+            @PathVariable Long id,
             @RequestBody Map<String, String> body) {
-        Collaborator updated = collaboratorService.updateStatus(
-                id,
-                body.get("status")
-        );
+
+        CollaboratorStatus status =
+                CollaboratorStatus.valueOf(body.get("status").toUpperCase());
+
+        CollaboratorResponseDto updated =
+                collaboratorService.updateStatus(id, status);
+
         return ResponseEntity.ok(updated);
     }
 }
