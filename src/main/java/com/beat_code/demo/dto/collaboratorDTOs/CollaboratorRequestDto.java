@@ -1,4 +1,4 @@
-package com.beat_code.demo.dto.CollaboratorDTOs;
+package com.beat_code.demo.dto.collaboratorDTOs;
 
 import com.beat_code.demo.model.enums.CollaboratorStatus;
 import com.beat_code.demo.model.enums.ResourceType;
