@@ -1,9 +1,12 @@
 package com.beat_code.demo.dto.contestDTOs;
 
+import com.beat_code.demo.dto.userDTOs.UserResponseDto;
+
 import com.beat_code.demo.model.Contest;
-import com.beat_code.demo.model.User;
+
 import com.beat_code.demo.model.enums.ContestMode;
 import com.beat_code.demo.model.enums.HostingStatus;
+
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -16,7 +19,7 @@ public class ContestResponseDto {
 
     private Long id;
 
-    private User host;
+    private UserResponseDto host;
     private String contestTitle;
 
     private LocalDateTime startDateTime;
@@ -30,7 +33,9 @@ public class ContestResponseDto {
     public static ContestResponseDto fromContest(Contest contest) {
         ContestResponseDto responseDto = new ContestResponseDto();
         responseDto.id = contest.getId();
-        responseDto.host = contest.getHost();
+        responseDto.host = contest.getHost() != null?
+                UserResponseDto.fromUser(contest.getHost())
+        : null;
         responseDto.contestTitle = contest.getContestTitle();
         responseDto.startDateTime = contest.getStartDateTime();
         responseDto.endDateTime = contest.getEndDateTime();
