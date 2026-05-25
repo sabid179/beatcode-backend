@@ -4,6 +4,7 @@ import com.beat_code.demo.dto.ErrorResponseDto;
 
 import com.beat_code.demo.exception.customExceptions.CollaboratorNotFoundException;
 import com.beat_code.demo.exception.customExceptions.ContestNotFoundException;
+import com.beat_code.demo.exception.customExceptions.ContestProblemAlreadyExistsException;
 import com.beat_code.demo.exception.customExceptions.ProblemNotFoundException;
 
 import com.beat_code.demo.exception.customExceptions.UserNotFoundException;
@@ -59,6 +60,17 @@ public class GlobalExceptionHandler {
                 LocalDateTime.now()
         );
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(errorResponseDto);
+    }
+
+    @ExceptionHandler(ContestProblemAlreadyExistsException.class)
+    public ResponseEntity<ErrorResponseDto> handleContestProblemAlreadyExists(ContestProblemAlreadyExistsException ex) {
+        ErrorResponseDto errorResponseDto = new ErrorResponseDto(
+                409,
+                "Conflict",
+                ex.getMessage(),
+                LocalDateTime.now()
+        );
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(errorResponseDto);
     }
 
     @ExceptionHandler(IllegalArgumentException.class)
