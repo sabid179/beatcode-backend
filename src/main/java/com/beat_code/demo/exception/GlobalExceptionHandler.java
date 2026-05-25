@@ -19,7 +19,7 @@ import java.time.LocalDateTime;
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(UserNotFoundException.class)
-    public ResponseEntity<ErrorResponseDto> handleUserNotFound(UserNotFoundException ex) {
+    public ResponseEntity<ErrorResponseDto> handleProblemNotFound(UserNotFoundException ex) {
         ErrorResponseDto errorResponseDto = new ErrorResponseDto(
                 404,
                 "Not Found",
