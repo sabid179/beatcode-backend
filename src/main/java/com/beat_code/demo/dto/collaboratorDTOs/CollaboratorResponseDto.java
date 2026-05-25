@@ -1,12 +1,14 @@
 package com.beat_code.demo.dto.collaboratorDTOs;
 
+import com.beat_code.demo.dto.contestDTOs.ContestResponseDto;
+import com.beat_code.demo.dto.problemDTOs.ProblemResponseDto;
+import com.beat_code.demo.dto.userDTOs.UserResponseDto;
+
 import com.beat_code.demo.model.Collaborator;
-import com.beat_code.demo.model.Contest;
-import com.beat_code.demo.model.Problem;
-import com.beat_code.demo.model.User;
 
 import com.beat_code.demo.model.enums.CollaboratorStatus;
 import com.beat_code.demo.model.enums.ResourceType;
+
 import lombok.*;
 
 @Getter
@@ -17,9 +19,9 @@ public class CollaboratorResponseDto {
 
     private ResourceType resourceType;
 
-    private Problem problem;
-    private Contest contest;
-    private User collaborator;
+    private ProblemResponseDto problem;
+    private ContestResponseDto contest;
+    private UserResponseDto collaborator;
 
     private CollaboratorStatus status;
 
@@ -27,9 +29,15 @@ public class CollaboratorResponseDto {
         CollaboratorResponseDto responseDto = new CollaboratorResponseDto();
         responseDto.id = collaborator.getId();
         responseDto.resourceType = collaborator.getResourceType();
-        responseDto.problem = collaborator.getProblem();
-        responseDto.contest = collaborator.getContest();
-        responseDto.collaborator = collaborator.getCollaborator();
+        responseDto.problem = collaborator.getProblem() != null?
+                ProblemResponseDto.fromProblem(collaborator.getProblem())
+        : null;
+        responseDto.contest = collaborator.getContest() != null?
+                ContestResponseDto.fromContest(collaborator.getContest())
+        : null;
+        responseDto.collaborator = collaborator.getCollaborator() != null?
+                UserResponseDto.fromUser(collaborator.getCollaborator())
+        : null;
         responseDto.status = collaborator.getStatus();
         return responseDto;
     }

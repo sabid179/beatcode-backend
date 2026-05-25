@@ -19,10 +19,9 @@ public class MassAccountCreationRequest {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // NOTE: field name says Contest ID but FK is USERS → likely typo
     @ManyToOne
-    @JoinColumn(name = "user_id", nullable = false)
-    private User user;
+    @JoinColumn(name = "contest_id", nullable = false)
+    private Contest contest;
 
     private Integer requiredAccounts;
 

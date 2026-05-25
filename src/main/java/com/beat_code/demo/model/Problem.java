@@ -21,7 +21,6 @@ public class Problem {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // FK → User (setter/creator)
     @ManyToOne
     @JoinColumn(name = "setter_id", nullable = false)
     private User setter;
