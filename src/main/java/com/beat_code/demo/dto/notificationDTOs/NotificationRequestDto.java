@@ -1,7 +1,7 @@
 package com.beat_code.demo.dto.notificationDTOs;
 
-import com.beat_code.demo.model.enums.CollaboratorStatus;
-import com.beat_code.demo.model.enums.ResourceType;
+import com.beat_code.demo.model.enums.NotificationType;
+import com.beat_code.demo.model.enums.TargetReceiver;
 import lombok.*;
 
 @Getter
@@ -11,21 +11,13 @@ import lombok.*;
 @Builder
 public class NotificationRequestDto {
 
-    private Long id;
-
-    private Long targetReceiverId;
+    private TargetReceiver targetReceiver;
 
     private Long userId;
-
     private Long contestId;
-
     private Long setterId;
 
-    private Long notificationTypeId;
-
+    private NotificationType notificationType;
     private String notificationTitle;
-
     private String notificationBody;
-
-    private LocalDateTime createdAt;
 }

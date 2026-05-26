@@ -1,7 +1,6 @@
 package com.beat_code.demo.dto.userDTOs;
 
-import com.beat_code.demo.model.enums.CollaboratorStatus;
-import com.beat_code.demo.model.enums.ResourceType;
+import com.beat_code.demo.model.enums.AccountStatus;
 import lombok.*;
 
 @Getter
@@ -11,19 +10,9 @@ import lombok.*;
 @Builder
 public class UserRequestDto {
 
-    private Long id;
-
     private String name;
-
     private String handle;
-
     private String email;
-
     private String passwordHash;
-
-    private Long accountStatusId;
-
-    private LocalDateTime createdAt;
-
-    private LocalDateTime updatedAt;
+    private AccountStatus accountStatus;
 }

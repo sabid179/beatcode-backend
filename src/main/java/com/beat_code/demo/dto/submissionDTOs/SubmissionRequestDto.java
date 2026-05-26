@@ -1,7 +1,6 @@
 package com.beat_code.demo.dto.submissionDTOs;
 
-import com.beat_code.demo.model.enums.CollaboratorStatus;
-import com.beat_code.demo.model.enums.ResourceType;
+import com.beat_code.demo.model.enums.Verdict;
 import lombok.*;
 
 @Getter
@@ -11,23 +10,15 @@ import lombok.*;
 @Builder
 public class SubmissionRequestDto {
 
-    private Long id;
-
     private Long problemId;
-
     private Long contestId;
-
     private Long userId;
 
     private String languageCode;
-
     private String solutionCode;
 
-    private LocalDateTime submittedAt;
-
-    private Long verdictId;
+    private Verdict verdict;
 
     private Long executionTime;
-
     private Integer memoryUsage;
 }

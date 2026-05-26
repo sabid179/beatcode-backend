@@ -1,7 +1,6 @@
 package com.beat_code.demo.dto.contestParticipantDTOs;
 
-import com.beat_code.demo.model.enums.CollaboratorStatus;
-import com.beat_code.demo.model.enums.ResourceType;
+import com.beat_code.demo.model.enums.ParticipantRole;
 import lombok.*;
 
 @Getter
@@ -11,13 +10,7 @@ import lombok.*;
 @Builder
 public class ContestParticipantRequestDto {
 
-    private Long id;
-
     private Long contestId;
-
     private Long participantId;
-
-    private Long participantRoleId;
-
-    private LocalDateTime joinedAt;
+    private ParticipantRole participantRole;
 }
