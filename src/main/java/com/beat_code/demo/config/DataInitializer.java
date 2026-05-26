@@ -11,7 +11,8 @@ import java.util.List;
 
 @Component
 public class DataInitializer implements CommandLineRunner {
-     private final UserRepository userRepository;
+
+    private final UserRepository userRepository;
     private final ProblemRepository problemRepository;
     private final ContestRepository contestRepository;
     private final SubmissionRepository submissionRepository;

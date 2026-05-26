@@ -1,7 +1,5 @@
 package com.beat_code.demo.dto.profileDTOs;
 
-import com.beat_code.demo.model.enums.CollaboratorStatus;
-import com.beat_code.demo.model.enums.ResourceType;
 import lombok.*;
 
 @Getter
@@ -10,8 +8,6 @@ import lombok.*;
 @AllArgsConstructor
 @Builder
 public class ProfileRequestDto {
-
-    private Long id;
 
     private Long userId;
 
@@ -23,6 +19,4 @@ public class ProfileRequestDto {
 
     private Integer solvePoints;
     private Integer contributionPoints;
-
-    private LocalDateTime lastUpdatedAt;
 }

@@ -1,7 +1,6 @@
 package com.beat_code.demo.dto.userRoleDTOs;
 
-import com.beat_code.demo.model.enums.CollaboratorStatus;
-import com.beat_code.demo.model.enums.ResourceType;
+import com.beat_code.demo.model.UserRole;
 import lombok.*;
 
 @Getter
@@ -11,11 +10,6 @@ import lombok.*;
 @Builder
 public class UserRoleRequestDto {
 
-    private Long id;
-
     private Long userId;
-
-    private Long roleId;
-
-    private LocalDateTime lastRoleAssignment;
+    private UserRole role;
 }

@@ -1,7 +1,6 @@
 package com.beat_code.demo.dto.updatesPostDTOs;
 
-import com.beat_code.demo.model.enums.CollaboratorStatus;
-import com.beat_code.demo.model.enums.ResourceType;
+import com.beat_code.demo.model.enums.PostType;
 import lombok.*;
 
 @Getter
@@ -11,17 +10,9 @@ import lombok.*;
 @Builder
 public class UpdatesPostRequestDto {
 
-    private Long id;
-
-    private Long postTypeId;
+    private PostType postType;
 
     private String postTitle;
-
     private String postDescription;
-
     private byte[] image;
-
-    private LocalDateTime createdAt;
-
-    private LocalDateTime updatedAt;
 }
