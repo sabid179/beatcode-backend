@@ -14,12 +14,12 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
-public class ContestServiceImplement implements ContestService {
+public class ContestServiceImpl implements ContestService {
     
     private final ContestRepository contestRepository;
     private final UserRepository userRepository;
     
-    public ContestServiceImplement(ContestRepository contestRepository, UserRepository userRepository) {
+    public ContestServiceImpl(ContestRepository contestRepository, UserRepository userRepository) {
         this.contestRepository = contestRepository;
         this.userRepository = userRepository;
     }
