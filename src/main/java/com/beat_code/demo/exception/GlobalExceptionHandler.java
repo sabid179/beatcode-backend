@@ -2,8 +2,8 @@ package com.beat_code.demo.exception;
 
 import com.beat_code.demo.dto.ErrorResponseDto;
 
-import com.beat_code.demo.exception.customExceptions.*;
-
+import com.beat_code.demo.exception.customExceptions.alreadyExistsExceptions.*;
+import com.beat_code.demo.exception.customExceptions.notFoundExceptions.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;

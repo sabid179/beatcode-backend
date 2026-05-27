@@ -3,9 +3,9 @@ package com.beat_code.demo.service.serviceImplementations;
 import com.beat_code.demo.dto.collaboratorDTOs.CollaboratorRequestDto;
 import com.beat_code.demo.dto.collaboratorDTOs.CollaboratorResponseDto;
 
-import com.beat_code.demo.exception.customExceptions.CollaboratorNotFoundException;
-import com.beat_code.demo.exception.customExceptions.ContestNotFoundException;
-import com.beat_code.demo.exception.customExceptions.ProblemNotFoundException;
+import com.beat_code.demo.exception.customExceptions.notFoundExceptions.CollaboratorNotFoundException;
+import com.beat_code.demo.exception.customExceptions.notFoundExceptions.ContestNotFoundException;
+import com.beat_code.demo.exception.customExceptions.notFoundExceptions.ProblemNotFoundException;
 
 import com.beat_code.demo.model.Collaborator;
 import com.beat_code.demo.model.Contest;
