@@ -5,10 +5,10 @@ import lombok.Getter;
 @Getter
 public class ProfileNotFoundException extends RuntimeException {
 
-    private final Long profileId;
+    private final Long userId;
 
-    public ProfileNotFoundException(Long profileId) {
-        super("Profile not found with id: " + profileId);
-        this.profileId = profileId;
+    public ProfileNotFoundException(Long userId) {
+        super("Profile not found with userId: " + userId);
+        this.userId = userId;
     }
 }
