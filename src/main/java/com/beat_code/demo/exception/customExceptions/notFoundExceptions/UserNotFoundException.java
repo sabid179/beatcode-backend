@@ -1,4 +1,4 @@
-package com.beat_code.demo.exception.customExceptions;
+package com.beat_code.demo.exception.customExceptions.notFoundExceptions;
 
 import lombok.*;
 

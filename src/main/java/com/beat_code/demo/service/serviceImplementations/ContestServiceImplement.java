@@ -2,8 +2,8 @@ package com.beat_code.demo.service.serviceImplementations;
 
 import com.beat_code.demo.dto.contestDTOs.ContestRequestDto;
 import com.beat_code.demo.dto.contestDTOs.ContestResponseDto;
-import com.beat_code.demo.exception.customExceptions.ContestNotFoundException;
-import com.beat_code.demo.exception.customExceptions.UserNotFoundException;
+import com.beat_code.demo.exception.customExceptions.notFoundExceptions.ContestNotFoundException;
+import com.beat_code.demo.exception.customExceptions.notFoundExceptions.UserNotFoundException;
 import com.beat_code.demo.model.Contest;
 import com.beat_code.demo.model.User;
 import com.beat_code.demo.repository.ContestRepository;
