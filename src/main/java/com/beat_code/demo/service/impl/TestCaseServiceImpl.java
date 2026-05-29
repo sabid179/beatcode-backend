@@ -81,9 +81,18 @@ public class TestCaseServiceImpl implements TestCaseService {
                 .orElseThrow(
                         () -> new TestCaseNotFoundException(id)
                 );
-        testCase.setInputText(testCaseUpdateRequestDto.getInputText());
-        testCase.setOutputText(testCaseUpdateRequestDto.getOutputText());
-        testCase.setIsSample(testCaseUpdateRequestDto.getIsSample());
+
+        if (testCaseUpdateRequestDto.getInputText() != null) {
+            testCase.setInputText(testCaseUpdateRequestDto.getInputText());
+        }
+
+        if (testCaseUpdateRequestDto.getOutputText() != null) {
+            testCase.setOutputText(testCaseUpdateRequestDto.getOutputText());
+        }
+
+        if (testCaseUpdateRequestDto.getIsSample() != null) {
+            testCase.setIsSample(testCaseUpdateRequestDto.getIsSample());
+        }
 
         TestCase updatedTestCase = testCaseRepository.save(testCase);
         return TestCaseResponseDto.fromTestCase(updatedTestCase);

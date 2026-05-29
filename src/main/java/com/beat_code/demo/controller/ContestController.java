@@ -5,7 +5,6 @@ import com.beat_code.demo.dto.contestClarificationDTOs.ContestClarificationRespo
 import com.beat_code.demo.dto.contestDTOs.ContestRequestDto;
 import com.beat_code.demo.dto.contestDTOs.ContestResponseDto;
 
-import com.beat_code.demo.model.ContestClarification;
 import com.beat_code.demo.service.CollaboratorService;
 import com.beat_code.demo.service.ContestClarificationService;
 import com.beat_code.demo.service.ContestService;
@@ -68,12 +67,12 @@ public class ContestController {
         return ResponseEntity.ok(collaborators);
     }
 
-    @GetMapping("/{contestId}/clarifications")
+    @GetMapping("/{id}/clarifications")
     public ResponseEntity<List<ContestClarificationResponseDto>> getAllClarificationsOfAContest(
-            @PathVariable Long contestId
+            @PathVariable Long id
     ) {
         List<ContestClarificationResponseDto> clarifications =
-                contestClarificationService.getAllClarificationsOfAContest(contestId);
+                contestClarificationService.getAllClarificationsOfAContest(id);
         return ResponseEntity.ok(clarifications);
     }
 

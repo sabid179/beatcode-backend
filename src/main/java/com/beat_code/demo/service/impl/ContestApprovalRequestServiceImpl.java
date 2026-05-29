@@ -2,7 +2,7 @@ package com.beat_code.demo.service.impl;
 
 import com.beat_code.demo.dto.contestApprovalRequestDTOs.ContestApprovalRequestRequestDto;
 import com.beat_code.demo.dto.contestApprovalRequestDTOs.ContestApprovalRequestResponseDto;
-import com.beat_code.demo.dto.contestApprovalRequestDTOs.ContestApprovalRequestStatusUpdateRequestDto;
+import com.beat_code.demo.dto.contestApprovalRequestDTOs.ContestApprovalRequestUpdateStatusRequestDto;
 
 import com.beat_code.demo.exception.customExceptions.notFoundExceptions.ContestApprovalRequestNotFoundException;
 import com.beat_code.demo.exception.customExceptions.notFoundExceptions.ContestNotFoundException;
@@ -71,16 +71,20 @@ public class ContestApprovalRequestServiceImpl implements ContestApprovalRequest
     }
 
     @Override
-    public ContestApprovalRequestResponseDto updateContestApprovalRequestStatus(Long id, ContestApprovalRequestStatusUpdateRequestDto contestApprovalRequestStatusUpdateRequestDto) {
+    public ContestApprovalRequestResponseDto updateContestApprovalRequestStatus(Long id, ContestApprovalRequestUpdateStatusRequestDto contestApprovalRequestUpdateStatusRequestDto) {
         ContestApprovalRequest contestApprovalRequest =
                 contestApprovalRequestRepository.findById(id)
                         .orElseThrow(
                                 () -> new ContestApprovalRequestNotFoundException(id)
                         );
         Contest contest = contestApprovalRequest.getContest();
-        contest.setHostingStatus(
-                contestApprovalRequestStatusUpdateRequestDto.getStatus()
-        );
+
+        if (contestApprovalRequestUpdateStatusRequestDto.getStatus() != null) {
+            contest.setHostingStatus(
+                    contestApprovalRequestUpdateStatusRequestDto.getStatus()
+            );
+        }
+
         return ContestApprovalRequestResponseDto.fromContestApprovalRequest(
                 contestApprovalRequest
         );

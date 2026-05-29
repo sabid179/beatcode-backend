@@ -3,7 +3,7 @@ package com.beat_code.demo.controller;
 import com.beat_code.demo.dto.collaboratorDTOs.CollaboratorRequestDto;
 import com.beat_code.demo.dto.collaboratorDTOs.CollaboratorResponseDto;
 
-import com.beat_code.demo.model.enums.CollaboratorStatus;
+import com.beat_code.demo.dto.collaboratorDTOs.CollaboratorUpdateStatusRequestDto;
 import com.beat_code.demo.model.enums.ResourceType;
 
 import com.beat_code.demo.service.CollaboratorService;
@@ -13,7 +13,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/api/collaborators")
@@ -47,13 +46,10 @@ public class CollaboratorController {
     @PatchMapping("/{id}")
     public ResponseEntity<CollaboratorResponseDto> updateStatus(
             @PathVariable Long id,
-            @RequestBody Map<String, String> body) {
-
-        CollaboratorStatus status =
-                CollaboratorStatus.valueOf(body.get("status").toUpperCase());
+            @RequestBody CollaboratorUpdateStatusRequestDto collaboratorUpdateStatusRequestDto) {
 
         CollaboratorResponseDto updated =
-                collaboratorService.updateStatus(id, status);
+                collaboratorService.updateStatus(id, collaboratorUpdateStatusRequestDto);
 
         return ResponseEntity.ok(updated);
     }
