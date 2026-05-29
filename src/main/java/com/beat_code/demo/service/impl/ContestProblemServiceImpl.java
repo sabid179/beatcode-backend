@@ -1,4 +1,4 @@
-package com.beat_code.demo.service.serviceImplementations;
+package com.beat_code.demo.service.impl;
 
 import com.beat_code.demo.dto.contestProblemDTOs.ContestProblemResponseDto;
 import com.beat_code.demo.exception.customExceptions.notFoundExceptions.ContestNotFoundException;
