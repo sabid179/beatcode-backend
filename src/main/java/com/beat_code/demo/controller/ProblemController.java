@@ -1,8 +1,14 @@
 package com.beat_code.demo.controller;
 
+import com.beat_code.demo.dto.collaboratorDTOs.CollaboratorResponseDto;
 import com.beat_code.demo.dto.problemDTOs.ProblemRequestDto;
 import com.beat_code.demo.dto.problemDTOs.ProblemResponseDto;
+
+import com.beat_code.demo.service.CollaboratorService;
 import com.beat_code.demo.service.ProblemService;
+
+import lombok.RequiredArgsConstructor;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -11,13 +17,11 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/problems")
+@RequiredArgsConstructor
 public class ProblemController {
 
     private final ProblemService problemService;
-
-    public ProblemController(ProblemService problemService) {
-        this.problemService = problemService;
-    }
+    private final CollaboratorService collaboratorService;
 
     @GetMapping
     public ResponseEntity<List<ProblemResponseDto>> getAllProblems() {
@@ -53,4 +57,14 @@ public class ProblemController {
         problemService.deleteProblem(id);
         return ResponseEntity.noContent().build();
     }
+
+    @GetMapping("/{id}/collaborators")
+    public ResponseEntity<List<CollaboratorResponseDto>> getProblemCollaborators(
+            @PathVariable Long id
+    ) {
+        List<CollaboratorResponseDto> collaborators =
+                collaboratorService.problemCollaborators(id);
+        return ResponseEntity.ok(collaborators);
+    }
+
 }

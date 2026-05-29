@@ -15,4 +15,10 @@ public interface CollaboratorService {
     List<CollaboratorResponseDto> getAllCollaborators(ResourceType resourceType, Long problemId, Long contestId);
 
     CollaboratorResponseDto updateStatus(Long id, CollaboratorStatus status);
+
+    List<CollaboratorResponseDto> problemCollaborators(Long problemId);
+
+    List<CollaboratorResponseDto> contestCollaborators(Long contestId);
+
+    void removeCollaborator(Long id);
 }
