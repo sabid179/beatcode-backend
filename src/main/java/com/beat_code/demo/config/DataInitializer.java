@@ -55,7 +55,7 @@ public class DataInitializer implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
         if (userRepository.count() > 0) {
-            System.out.println(" Database already seeded (users present)");
+            System.out.println("Database already seeded (users present)");
             return;
         }
 
@@ -449,7 +449,7 @@ public class DataInitializer implements CommandLineRunner {
 
         submissionRepository.saveAll(List.of(s1, s2, s3, s4));
 
-        System.out.println("Seeded sample users, problems, contests and submissions");
+        System.out.println("Database Seeded Successfully!");
     }
 
 }
