@@ -3,18 +3,18 @@ package com.beat_code.demo.controller;
 import com.beat_code.demo.dto.profileDTOs.ProfileRequestDto;
 import com.beat_code.demo.dto.profileDTOs.ProfileResponseDto;
 import com.beat_code.demo.service.ProfileService;
+
+import lombok.RequiredArgsConstructor;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/profiles")
+@RequiredArgsConstructor
 public class ProfileController {
 
     private final ProfileService profileService;
-
-    public ProfileController(ProfileService profileService) {
-        this.profileService = profileService;
-    }
 
     @GetMapping("/{userId}")
     public ResponseEntity<ProfileResponseDto> getProfile(

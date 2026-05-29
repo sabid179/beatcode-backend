@@ -8,6 +8,7 @@ import com.beat_code.demo.model.enums.ResourceType;
 
 import com.beat_code.demo.service.CollaboratorService;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -16,13 +17,10 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/collaborators")
+@RequiredArgsConstructor
 public class CollaboratorController {
 
     private final CollaboratorService collaboratorService;
-
-    public CollaboratorController(CollaboratorService collaboratorService) {
-        this.collaboratorService = collaboratorService;
-    }
 
     @PostMapping
     public ResponseEntity<CollaboratorResponseDto> addCollaborator(@RequestBody CollaboratorRequestDto collaboratorRequestDto) {
@@ -59,4 +57,13 @@ public class CollaboratorController {
 
         return ResponseEntity.ok(updated);
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteCollaborator(
+            @PathVariable Long id
+    ) {
+        collaboratorService.removeCollaborator(id);
+        return ResponseEntity.noContent().build();
+    }
+
 }

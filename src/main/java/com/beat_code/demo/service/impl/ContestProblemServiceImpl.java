@@ -1,32 +1,32 @@
 package com.beat_code.demo.service.impl;
 
 import com.beat_code.demo.dto.contestProblemDTOs.ContestProblemResponseDto;
+
 import com.beat_code.demo.exception.customExceptions.notFoundExceptions.ContestNotFoundException;
 import com.beat_code.demo.exception.customExceptions.alreadyExistsExceptions.ContestProblemAlreadyExistsException;
 import com.beat_code.demo.exception.customExceptions.notFoundExceptions.ProblemNotFoundException;
+
 import com.beat_code.demo.model.Contest;
 import com.beat_code.demo.model.ContestProblem;
 import com.beat_code.demo.model.Problem;
+
 import com.beat_code.demo.repository.ContestProblemRepository;
 import com.beat_code.demo.repository.ContestRepository;
 import com.beat_code.demo.repository.ProblemRepository;
 import com.beat_code.demo.service.ContestProblemService;
+
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class ContestProblemServiceImpl implements ContestProblemService {
 
     private final ContestProblemRepository contestProblemRepository;
     private final ContestRepository contestRepository;
     private final ProblemRepository problemRepository;
-
-    public ContestProblemServiceImpl(ContestProblemRepository contestProblemRepository, ContestRepository contestRepository, ProblemRepository problemRepository) {
-        this.contestProblemRepository = contestProblemRepository;
-        this.contestRepository = contestRepository;
-        this.problemRepository = problemRepository;
-    }
 
     @Override
     public List<ContestProblemResponseDto> getContestProblems(Long contestId) {

@@ -22,28 +22,18 @@ import com.beat_code.demo.repository.UserRepository;
 
 import com.beat_code.demo.service.CollaboratorService;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class CollaboratorServiceImpl implements CollaboratorService {
 
     private final CollaboratorRepository collaboratorRepository;
     private final ProblemRepository problemRepository;
     private final ContestRepository contestRepository;
     private final UserRepository userRepository;
-
-    public CollaboratorServiceImpl(
-            CollaboratorRepository collaboratorRepository,
-            ProblemRepository problemRepository,
-            ContestRepository contestRepository,
-            UserRepository userRepository
-    ) {
-        this.collaboratorRepository = collaboratorRepository;
-        this.problemRepository = problemRepository;
-        this.contestRepository = contestRepository;
-        this.userRepository = userRepository;
-    }
 
     @Override
     public CollaboratorResponseDto addCollaborator(CollaboratorRequestDto dto) {
@@ -119,4 +109,33 @@ public class CollaboratorServiceImpl implements CollaboratorService {
 
         return CollaboratorResponseDto.fromCollaborator(saved);
     }
+
+    @Override
+    public List<CollaboratorResponseDto> problemCollaborators(Long problemId) {
+        List<Collaborator> collaborators =
+                collaboratorRepository.findByProblem_Id(problemId);
+        return collaborators
+                .stream()
+                .map(CollaboratorResponseDto::fromCollaborator)
+                .toList();
+    }
+
+    @Override
+    public List<CollaboratorResponseDto> contestCollaborators(Long contestId) {
+        List<Collaborator> collaborators =
+                collaboratorRepository.findByContest_Id(contestId);
+        return collaborators
+                .stream()
+                .map(CollaboratorResponseDto::fromCollaborator)
+                .toList();
+    }
+
+    @Override
+    public void removeCollaborator(Long id) {
+        if (!collaboratorRepository.existsById(id)) {
+            throw new CollaboratorNotFoundException(id);
+        }
+        collaboratorRepository.deleteById(id);
+    }
+
 }

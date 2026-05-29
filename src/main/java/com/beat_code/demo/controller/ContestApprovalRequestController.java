@@ -3,7 +3,11 @@ package com.beat_code.demo.controller;
 import com.beat_code.demo.dto.contestApprovalRequestDTOs.ContestApprovalRequestRequestDto;
 import com.beat_code.demo.dto.contestApprovalRequestDTOs.ContestApprovalRequestResponseDto;
 import com.beat_code.demo.dto.contestApprovalRequestDTOs.ContestApprovalRequestStatusUpdateRequestDto;
+
 import com.beat_code.demo.service.ContestApprovalRequestService;
+
+import lombok.RequiredArgsConstructor;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -12,13 +16,10 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/contest-approval-requests")
+@RequiredArgsConstructor
 public class ContestApprovalRequestController {
 
     private final ContestApprovalRequestService contestApprovalRequestService;
-
-    public ContestApprovalRequestController(ContestApprovalRequestService contestApprovalRequestService) {
-        this.contestApprovalRequestService = contestApprovalRequestService;
-    }
 
     @GetMapping
     public ResponseEntity<List<ContestApprovalRequestResponseDto>> getAllContestApprovalRequests() {

@@ -20,8 +20,8 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-@RequiredArgsConstructor
 @Service
+@RequiredArgsConstructor
 public class ContestApprovalRequestServiceImpl implements ContestApprovalRequestService {
 
     private final ContestApprovalRequestRepository contestApprovalRequestRepository;

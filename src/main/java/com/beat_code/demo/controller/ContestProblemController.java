@@ -3,6 +3,9 @@ package com.beat_code.demo.controller;
 import com.beat_code.demo.dto.contestProblemDTOs.ContestProblemRequestDto;
 import com.beat_code.demo.dto.contestProblemDTOs.ContestProblemResponseDto;
 import com.beat_code.demo.service.ContestProblemService;
+
+import lombok.RequiredArgsConstructor;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -11,13 +14,10 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/contests/{contestId}/problems")
+@RequiredArgsConstructor
 public class ContestProblemController {
 
     private final ContestProblemService contestProblemService;
-
-    public ContestProblemController(ContestProblemService contestProblemService) {
-        this.contestProblemService = contestProblemService;
-    }
 
     @GetMapping
     public ResponseEntity<List<ContestProblemResponseDto>> getContestProblems(

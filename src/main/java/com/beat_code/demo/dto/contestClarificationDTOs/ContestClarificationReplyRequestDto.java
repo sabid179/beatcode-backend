@@ -7,13 +7,8 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class ContestClarificationRequestDto {
+public class ContestClarificationReplyRequestDto {
 
-    private Long contestId;
-    private Long contestantId;
-
-    private String queryText;
     private String clarificationText;
-
     private Long clarifiedById;
 }

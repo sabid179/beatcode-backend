@@ -2,28 +2,28 @@ package com.beat_code.demo.service.impl;
 
 import com.beat_code.demo.dto.problemDTOs.ProblemRequestDto;
 import com.beat_code.demo.dto.problemDTOs.ProblemResponseDto;
+
 import com.beat_code.demo.exception.customExceptions.notFoundExceptions.ProblemNotFoundException;
 import com.beat_code.demo.exception.customExceptions.notFoundExceptions.UserNotFoundException;
+
 import com.beat_code.demo.model.Problem;
 import com.beat_code.demo.model.User;
+
 import com.beat_code.demo.repository.ProblemRepository;
 import com.beat_code.demo.repository.UserRepository;
 import com.beat_code.demo.service.ProblemService;
+
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class ProblemServiceImpl implements ProblemService {
 
     private final ProblemRepository problemRepository;
     private final UserRepository userRepository;
-
-    public ProblemServiceImpl(ProblemRepository problemRepository,
-                              UserRepository userRepository) {
-        this.problemRepository = problemRepository;
-        this.userRepository = userRepository;
-    }
 
     @Override
     public List<ProblemResponseDto> getAllProblems() {
