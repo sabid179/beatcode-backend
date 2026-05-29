@@ -86,7 +86,10 @@ public class ContestClarificationServiceImpl implements ContestClarificationServ
                         () -> new UserNotFoundException(replyRequestDto.getClarifiedById())
                 );
 
-        contestClarification.setClarificationText(replyRequestDto.getClarificationText());
+        if (replyRequestDto.getClarificationText() != null) {
+            contestClarification.setClarificationText(replyRequestDto.getClarificationText());
+        }
+
         contestClarification.setClarifiedBy(clarifiedBy);
 
         ContestClarification clarifiedClarification =

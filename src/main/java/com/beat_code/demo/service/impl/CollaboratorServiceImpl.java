@@ -3,6 +3,7 @@ package com.beat_code.demo.service.impl;
 import com.beat_code.demo.dto.collaboratorDTOs.CollaboratorRequestDto;
 import com.beat_code.demo.dto.collaboratorDTOs.CollaboratorResponseDto;
 
+import com.beat_code.demo.dto.collaboratorDTOs.CollaboratorUpdateStatusRequestDto;
 import com.beat_code.demo.exception.customExceptions.notFoundExceptions.CollaboratorNotFoundException;
 import com.beat_code.demo.exception.customExceptions.notFoundExceptions.ContestNotFoundException;
 import com.beat_code.demo.exception.customExceptions.notFoundExceptions.ProblemNotFoundException;
@@ -97,13 +98,16 @@ public class CollaboratorServiceImpl implements CollaboratorService {
     @Override
     public CollaboratorResponseDto updateStatus(
             Long id,
-            CollaboratorStatus status
+            CollaboratorUpdateStatusRequestDto collaboratorUpdateStatusRequestDto
     ) {
 
         Collaborator collaborator = collaboratorRepository
                 .findById(id)
                 .orElseThrow(() -> new CollaboratorNotFoundException(id));
-        collaborator.setStatus(status);
+
+        if (collaboratorUpdateStatusRequestDto.getStatus() != null) {
+        collaborator.setStatus(collaboratorUpdateStatusRequestDto.getStatus());
+        }
 
         Collaborator saved = collaboratorRepository.save(collaborator);
 

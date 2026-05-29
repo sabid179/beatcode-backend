@@ -8,6 +8,6 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class ContestApprovalRequestStatusUpdateRequestDto {
+public class ContestApprovalRequestUpdateStatusRequestDto {
     private HostingStatus status;
 }

@@ -2,7 +2,7 @@ package com.beat_code.demo.controller;
 
 import com.beat_code.demo.dto.contestApprovalRequestDTOs.ContestApprovalRequestRequestDto;
 import com.beat_code.demo.dto.contestApprovalRequestDTOs.ContestApprovalRequestResponseDto;
-import com.beat_code.demo.dto.contestApprovalRequestDTOs.ContestApprovalRequestStatusUpdateRequestDto;
+import com.beat_code.demo.dto.contestApprovalRequestDTOs.ContestApprovalRequestUpdateStatusRequestDto;
 
 import com.beat_code.demo.service.ContestApprovalRequestService;
 
@@ -51,11 +51,11 @@ public class ContestApprovalRequestController {
     @PatchMapping("/{id}")
     public ResponseEntity<ContestApprovalRequestResponseDto> updateContestApprovalRequestStatus(
             @PathVariable Long id,
-            @RequestBody ContestApprovalRequestStatusUpdateRequestDto contestApprovalRequestStatusUpdateRequestDto
+            @RequestBody ContestApprovalRequestUpdateStatusRequestDto contestApprovalRequestUpdateStatusRequestDto
     ) {
         ContestApprovalRequestResponseDto responseDto =
                 contestApprovalRequestService.updateContestApprovalRequestStatus(
-                        id, contestApprovalRequestStatusUpdateRequestDto
+                        id, contestApprovalRequestUpdateStatusRequestDto
                 );
         return ResponseEntity.ok(responseDto);
     }
