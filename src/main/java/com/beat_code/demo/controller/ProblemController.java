@@ -4,9 +4,11 @@ import com.beat_code.demo.dto.collaboratorDTOs.CollaboratorResponseDto;
 import com.beat_code.demo.dto.problemDTOs.ProblemRequestDto;
 import com.beat_code.demo.dto.problemDTOs.ProblemResponseDto;
 
+import com.beat_code.demo.dto.testCaseDTOs.TestCaseResponseDto;
 import com.beat_code.demo.service.CollaboratorService;
 import com.beat_code.demo.service.ProblemService;
 
+import com.beat_code.demo.service.TestCaseService;
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.http.HttpStatus;
@@ -22,6 +24,7 @@ public class ProblemController {
 
     private final ProblemService problemService;
     private final CollaboratorService collaboratorService;
+    private final TestCaseService testCaseService;
 
     @GetMapping
     public ResponseEntity<List<ProblemResponseDto>> getAllProblems() {
@@ -65,6 +68,23 @@ public class ProblemController {
         List<CollaboratorResponseDto> collaborators =
                 collaboratorService.problemCollaborators(id);
         return ResponseEntity.ok(collaborators);
+    }
+
+    @GetMapping("/{id}/testcases")
+    public ResponseEntity<List<TestCaseResponseDto>> getAllTestCasesOfAProblem(
+            @PathVariable Long id
+    ) {
+        List<TestCaseResponseDto> testCases =
+                testCaseService.getAllTestCasesOfAProblem(id);
+        return ResponseEntity.ok(testCases);
+    }
+
+    @DeleteMapping("{id}/testcases")
+    public ResponseEntity<Void> deleteAllTestCasesOfAProblem(
+            @PathVariable Long id
+    ) {
+        testCaseService.deleteAllTestCasesOfAProblem(id);
+        return ResponseEntity.noContent().build();
     }
 
 }
