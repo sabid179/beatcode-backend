@@ -1,4 +1,4 @@
-package com.beat_code.demo.service.serviceImplementations;
+package com.beat_code.demo.service.impl;
 
 import com.beat_code.demo.dto.problemDTOs.ProblemRequestDto;
 import com.beat_code.demo.dto.problemDTOs.ProblemResponseDto;
