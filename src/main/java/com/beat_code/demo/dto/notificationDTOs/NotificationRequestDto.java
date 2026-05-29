@@ -20,4 +20,5 @@ public class NotificationRequestDto {
     private NotificationType notificationType;
     private String notificationTitle;
     private String notificationBody;
+    private String actionUrl;
 }

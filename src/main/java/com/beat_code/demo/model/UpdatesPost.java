@@ -31,6 +31,8 @@ public class UpdatesPost {
     @Lob
     private byte[] image;
 
+    private String actionUrl;
+
     @CreationTimestamp
     private LocalDateTime createdAt;
 

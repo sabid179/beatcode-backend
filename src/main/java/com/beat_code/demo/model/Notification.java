@@ -25,7 +25,7 @@ public class Notification {
 
     @ManyToOne
     @JoinColumn(name = "user_id")
-    private User user; // individual receiver (optional)
+    private User user;
 
     @ManyToOne
     @JoinColumn(name = "contest_id")
@@ -42,6 +42,8 @@ public class Notification {
 
     @Column(columnDefinition = "TEXT")
     private String notificationBody;
+
+    private String actionUrl;
 
     @CreationTimestamp
     private LocalDateTime createdAt;

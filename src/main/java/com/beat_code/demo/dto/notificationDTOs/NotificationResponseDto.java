@@ -27,6 +27,7 @@ public class NotificationResponseDto {
     private NotificationType notificationType;
     private String notificationTitle;
     private String notificationBody;
+    private String actionUrl;
 
     private LocalDateTime createdAt;
 
@@ -46,6 +47,7 @@ public class NotificationResponseDto {
         responseDto.notificationType = notification.getNotificationType();
         responseDto.notificationTitle = notification.getNotificationTitle();
         responseDto.notificationBody = notification.getNotificationBody();
+        responseDto.actionUrl = notification.getActionUrl();
         responseDto.createdAt = notification.getCreatedAt();
         return responseDto;
     }
