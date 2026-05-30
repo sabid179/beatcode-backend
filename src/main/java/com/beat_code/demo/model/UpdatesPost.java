@@ -28,8 +28,8 @@ public class UpdatesPost {
     @Column(columnDefinition = "TEXT")
     private String postDescription;
 
-    @Lob
-    private byte[] image;
+    @Column(columnDefinition = "TEXT")
+    private String imageUrl;
 
     private String actionUrl;
 
