@@ -2,10 +2,15 @@ package com.beat_code.demo.service.impl;
 
 import com.beat_code.demo.dto.userDTOs.UserRequestDto;
 import com.beat_code.demo.dto.userDTOs.UserResponseDto;
+
 import com.beat_code.demo.exception.customExceptions.notFoundExceptions.UserNotFoundException;
+
 import com.beat_code.demo.model.User;
+
 import com.beat_code.demo.repository.UserRepository;
+
 import com.beat_code.demo.service.UserService;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

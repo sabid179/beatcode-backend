@@ -2,19 +2,24 @@ package com.beat_code.demo.service.impl;
 
 import com.beat_code.demo.dto.submissionDTOs.SubmissionRequestDto;
 import com.beat_code.demo.dto.submissionDTOs.SubmissionResponseDto;
+
 import com.beat_code.demo.exception.customExceptions.notFoundExceptions.ContestNotFoundException;
 import com.beat_code.demo.exception.customExceptions.notFoundExceptions.ProblemNotFoundException;
 import com.beat_code.demo.exception.customExceptions.notFoundExceptions.SubmissionNotFoundException;
 import com.beat_code.demo.exception.customExceptions.notFoundExceptions.UserNotFoundException;
+
 import com.beat_code.demo.model.Contest;
 import com.beat_code.demo.model.Problem;
 import com.beat_code.demo.model.Submission;
 import com.beat_code.demo.model.User;
+
 import com.beat_code.demo.repository.ContestRepository;
 import com.beat_code.demo.repository.ProblemRepository;
 import com.beat_code.demo.repository.SubmissionRepository;
 import com.beat_code.demo.repository.UserRepository;
+
 import com.beat_code.demo.service.SubmissionService;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -41,7 +46,7 @@ public class SubmissionServiceImpl implements SubmissionService {
         Contest contest = null;
         if (submissionRequestDto.getContestId() != null) {
             contest = contestRepository.findById(submissionRequestDto.getContestId())
-                    .orElseThrow(() -> new ContestNotFoundException(submissionRequestDto.getContestId()));
+                    .orElseThrow(() ->new ContestNotFoundException(submissionRequestDto.getContestId()));
         }
 
         Submission submission = new Submission();
@@ -85,4 +90,5 @@ public class SubmissionServiceImpl implements SubmissionService {
                 .map(SubmissionResponseDto::fromSubmission)
                 .toList();
     }
+
 }
