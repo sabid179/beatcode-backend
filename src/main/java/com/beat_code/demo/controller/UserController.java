@@ -17,6 +17,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/users")
@@ -34,8 +35,8 @@ public class UserController {
     }
 
     @GetMapping("/count")
-    public ResponseEntity<Long> getTotalUsersCount() {
-        return ResponseEntity.ok(userService.countUsers());
+    public ResponseEntity<Map<String, Object>> getTotalUsersCount() {
+        return ResponseEntity.ok(Map.of("userCount", userService.countUsers()));
     }
 
     @GetMapping("/{id}")
