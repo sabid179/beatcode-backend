@@ -1,8 +1,11 @@
 package com.beat_code.demo.config;
 
 import com.beat_code.demo.model.enums.PostType;
+
 import com.beat_code.demo.repository.UpdatesPostRepository;
+
 import lombok.RequiredArgsConstructor;
+
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;

@@ -4,10 +4,10 @@ import com.beat_code.demo.dto.collaboratorDTOs.CollaboratorResponseDto;
 import com.beat_code.demo.dto.contestClarificationDTOs.ContestClarificationResponseDto;
 import com.beat_code.demo.dto.contestDTOs.ContestRequestDto;
 import com.beat_code.demo.dto.contestDTOs.ContestResponseDto;
+import com.beat_code.demo.dto.contestInvitationDTOs.ContestInvitationResponseDto;
+import com.beat_code.demo.dto.contestParticipantDTOs.ContestParticipantResponseDto;
 
-import com.beat_code.demo.service.CollaboratorService;
-import com.beat_code.demo.service.ContestClarificationService;
-import com.beat_code.demo.service.ContestService;
+import com.beat_code.demo.service.*;
 
 import lombok.RequiredArgsConstructor;
 
@@ -25,6 +25,8 @@ public class ContestController {
     private final ContestService contestService;
     private final CollaboratorService collaboratorService;
     private final ContestClarificationService contestClarificationService;
+    private final ContestParticipantService contestParticipantService;
+    private final ContestInvitationService contestInvitationService;
     
     @GetMapping
     public ResponseEntity<List<ContestResponseDto>> getAllContests() {
@@ -74,6 +76,24 @@ public class ContestController {
         List<ContestClarificationResponseDto> clarifications =
                 contestClarificationService.getAllClarificationsOfAContest(id);
         return ResponseEntity.ok(clarifications);
+    }
+
+    @GetMapping("/{id}/participants")
+    public ResponseEntity<List<ContestParticipantResponseDto>> getContestParticipants(
+            @PathVariable Long id
+    ) {
+        List<ContestParticipantResponseDto> participants =
+                contestParticipantService.getContestParticipants(id);
+        return ResponseEntity.ok(participants);
+    }
+
+    @GetMapping("{id}/invitations")
+    public ResponseEntity<List<ContestInvitationResponseDto>> getContestInvitations(
+            @PathVariable Long id
+    ) {
+        List<ContestInvitationResponseDto> invitations =
+                contestInvitationService.getContestInvitations(id);
+        return ResponseEntity.ok(invitations);
     }
 
 }
