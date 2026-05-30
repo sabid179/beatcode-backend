@@ -8,8 +8,12 @@ import java.util.List;
 public interface UpdatesPostService {
     
     List<UpdatesPostResponseDto> getAllPosts();
+
+    UpdatesPostResponseDto getPostById(Long id);
     
     UpdatesPostResponseDto createPost(UpdatesPostRequestDto requestDto);
     
     UpdatesPostResponseDto updatePost(Long id, UpdatesPostRequestDto requestDto);
+
+    void deletePost(Long id);
 }
