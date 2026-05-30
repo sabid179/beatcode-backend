@@ -1,19 +1,24 @@
 package com.beat_code.demo.service.impl;
 
-import com.beat_code.demo.dto.contestDTOs.ContestResponseDto;
+import com.beat_code.demo.dto.contestParticipantDTOs.ContestParticipantRequestDto;
 import com.beat_code.demo.dto.contestParticipantDTOs.ContestParticipantResponseDto;
+import com.beat_code.demo.dto.contestParticipantDTOs.ContestParticipantRoleChangeRequestDto;
+
 import com.beat_code.demo.exception.customExceptions.alreadyExistsExceptions.ContestParticipantAlreadyExistsException;
 import com.beat_code.demo.exception.customExceptions.notFoundExceptions.ContestNotFoundException;
 import com.beat_code.demo.exception.customExceptions.notFoundExceptions.ContestParticipantNotFoundException;
 import com.beat_code.demo.exception.customExceptions.notFoundExceptions.UserNotFoundException;
+
 import com.beat_code.demo.model.Contest;
 import com.beat_code.demo.model.ContestParticipant;
 import com.beat_code.demo.model.User;
-import com.beat_code.demo.model.enums.ParticipantRole;
+
 import com.beat_code.demo.repository.ContestParticipantRepository;
 import com.beat_code.demo.repository.ContestRepository;
 import com.beat_code.demo.repository.UserRepository;
+
 import com.beat_code.demo.service.ContestParticipantService;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -32,50 +37,56 @@ public class ContestParticipantServiceImpl implements ContestParticipantService 
         contestRepository.findById(contestId)
                 .orElseThrow(() -> new ContestNotFoundException(contestId));
         
-        return contestParticipantRepository.findByContestId(contestId)
+        return contestParticipantRepository.findByContest_Id(contestId)
                 .stream()
                 .map(ContestParticipantResponseDto::fromContestParticipant)
                 .toList();
     }
 
     @Override
-    public ContestParticipantResponseDto addParticipantToContest(Long contestId, Long participantId, ParticipantRole role) {
-        Contest contest = contestRepository.findById(contestId)
-                .orElseThrow(() -> new ContestNotFoundException(contestId));
+    public ContestParticipantResponseDto addParticipantToContest(
+            ContestParticipantRequestDto contestParticipantRequestDto
+    ) {
+        Contest contest = contestRepository.findById(contestParticipantRequestDto.getContestId())
+                .orElseThrow(() -> new ContestNotFoundException(
+                        contestParticipantRequestDto.getContestId()
+                ));
         
-        User participant = userRepository.findById(participantId)
-                .orElseThrow(() -> new UserNotFoundException(participantId));
+        User participant = userRepository.findById(contestParticipantRequestDto.getParticipantId())
+                .orElseThrow(() -> new UserNotFoundException(
+                        contestParticipantRequestDto.getParticipantId()
+                ));
         
-        if (contestParticipantRepository.existsByContestIdAndParticipantId(contestId, participantId)) {
-            throw new ContestParticipantAlreadyExistsException(contestId, participantId);
+        if (contestParticipantRepository.existsByContest_IdAndParticipant_Id(
+                contestParticipantRequestDto.getContestId(),
+                contestParticipantRequestDto.getParticipantId()
+        )) {
+            throw new ContestParticipantAlreadyExistsException(
+                    contestParticipantRequestDto.getContestId(),
+                    contestParticipantRequestDto.getParticipantId()
+            );
         }
         
         ContestParticipant contestParticipant = new ContestParticipant();
         contestParticipant.setContest(contest);
         contestParticipant.setParticipant(participant);
-        contestParticipant.setParticipantRole(role);
+        contestParticipant.setParticipantRole(contestParticipantRequestDto.getParticipantRole());
         
-        ContestParticipant savedpartParticipant = contestParticipantRepository.save(contestParticipant);
-        return ContestParticipantResponseDto.fromContestParticipant(savedpartParticipant);
+        ContestParticipant savedParticipant = contestParticipantRepository.save(contestParticipant);
+        return ContestParticipantResponseDto.fromContestParticipant(savedParticipant);
     }
 
     @Override
-    public List<ContestResponseDto> getAllContestsOfUser(Long userId) {
-        userRepository.findById(userId)
-                .orElseThrow(() -> new UserNotFoundException(userId));
-        
-        return contestParticipantRepository.findByParticipantId(userId)
-                .stream()
-                .map(contestParticipant -> ContestResponseDto.fromContest(contestParticipant.getContest()))
-                .toList();
-    }
-
-    @Override
-    public ContestParticipantResponseDto updateParticipantRoleById(Long participantId, ParticipantRole newRole) {
+    public ContestParticipantResponseDto updateParticipantRoleById(
+            Long participantId,
+            ContestParticipantRoleChangeRequestDto contestParticipantRoleChangeRequestDto) {
         ContestParticipant contestParticipant = contestParticipantRepository.findById(participantId)
                 .orElseThrow(() -> new ContestParticipantNotFoundException(participantId));
-                
-        contestParticipant.setParticipantRole(newRole);
+
+        if (contestParticipantRoleChangeRequestDto.getParticipantRole() != null) {
+            contestParticipant.setParticipantRole(contestParticipantRoleChangeRequestDto.getParticipantRole());
+        }
+
         ContestParticipant updatedCp = contestParticipantRepository.save(contestParticipant);
         return ContestParticipantResponseDto.fromContestParticipant(updatedCp);
     }

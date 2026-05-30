@@ -1,9 +1,12 @@
 package com.beat_code.demo.controller;
 
+import com.beat_code.demo.dto.contestInvitationDTOs.ContestInvitationResponseDto;
 import com.beat_code.demo.dto.snippetDTOs.SnippetResponseDto;
 import com.beat_code.demo.dto.submissionDTOs.SubmissionResponseDto;
 import com.beat_code.demo.dto.userDTOs.UserRequestDto;
 import com.beat_code.demo.dto.userDTOs.UserResponseDto;
+
+import com.beat_code.demo.service.ContestInvitationService;
 import com.beat_code.demo.service.SnippetService;
 import com.beat_code.demo.service.SubmissionService;
 
@@ -23,6 +26,7 @@ public class UserController {
     private final UserService userService;
     private final SnippetService snippetService;
     private final SubmissionService submissionService;
+    private final ContestInvitationService contestInvitationService;
 
     @GetMapping
     public ResponseEntity<List<UserResponseDto>> getAllUsers() {
@@ -66,6 +70,15 @@ public class UserController {
     ) {
         List<SnippetResponseDto> snippetResponseDtoList = snippetService.getAllSnippetsOfAUser(id);
         return ResponseEntity.ok(snippetResponseDtoList);
+    }
+
+    @GetMapping("{id}/invitations")
+    public ResponseEntity<List<ContestInvitationResponseDto>> getUserInvitations(
+            @PathVariable Long id
+    ) {
+        List<ContestInvitationResponseDto> invitations =
+                contestInvitationService.getUserInvitations(id);
+        return ResponseEntity.ok(invitations);
     }
 
 }

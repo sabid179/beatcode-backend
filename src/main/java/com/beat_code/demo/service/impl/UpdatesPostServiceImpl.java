@@ -2,10 +2,15 @@ package com.beat_code.demo.service.impl;
 
 import com.beat_code.demo.dto.updatesPostDTOs.UpdatesPostResponseDto;
 import com.beat_code.demo.dto.updatesPostDTOs.UpdatesPostRequestDto;
+
 import com.beat_code.demo.exception.customExceptions.notFoundExceptions.UpdatesPostNotFoundException;
+
 import com.beat_code.demo.model.UpdatesPost;
+
 import com.beat_code.demo.repository.UpdatesPostRepository;
+
 import com.beat_code.demo.service.UpdatesPostService;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -52,12 +57,15 @@ public class UpdatesPostServiceImpl implements UpdatesPostService {
         if (requestDto.getPostType() != null) {
             post.setPostType(requestDto.getPostType());
         }
+
         if (requestDto.getPostTitle() != null) {
             post.setPostTitle(requestDto.getPostTitle());
         }
+
         if (requestDto.getPostDescription() != null) {
             post.setPostDescription(requestDto.getPostDescription());
         }
+
         if (requestDto.getImageUrl() != null) {
             post.setImageUrl(requestDto.getImageUrl());
         }
