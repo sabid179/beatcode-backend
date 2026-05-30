@@ -14,5 +14,5 @@ public class UpdatesPostRequestDto {
 
     private String postTitle;
     private String postDescription;
-    private byte[] image;
+    private String imageUrl;
 }

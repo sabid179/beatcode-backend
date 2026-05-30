@@ -18,18 +18,18 @@ public class UpdatesPostResponseDto {
     private String postTitle;
     private String postDescription;
 
-    private byte[] image;
+    private String imageUrl;
 
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
-    private static UpdatesPostResponseDto fromUpdatesPost(UpdatesPost updatesPost) {
+    public static UpdatesPostResponseDto fromUpdatesPost(UpdatesPost updatesPost) {
         UpdatesPostResponseDto responseDto = new UpdatesPostResponseDto();
         responseDto.id = updatesPost.getId();
         responseDto.postType = updatesPost.getPostType();
         responseDto.postTitle = updatesPost.getPostTitle();
         responseDto.postDescription = updatesPost.getPostDescription();
-        responseDto.image = updatesPost.getImage();
+        responseDto.imageUrl = updatesPost.getImageUrl();
         responseDto.createdAt = updatesPost.getCreatedAt();
         responseDto.updatedAt = updatesPost.getUpdatedAt();
         return responseDto;
