@@ -246,6 +246,28 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.FORBIDDEN).body(errorResponseDto);
     }
 
+    @ExceptionHandler(ContestParticipantAlreadyExistsException.class)
+    public ResponseEntity<ErrorResponseDto> handleContestParticipantAlreadyExists(ContestParticipantAlreadyExistsException ex) {
+        ErrorResponseDto errorResponseDto = new ErrorResponseDto(
+                409,
+                "Conflict",
+                ex.getMessage(),
+                LocalDateTime.now()
+        );
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(errorResponseDto);
+    }
+
+    @ExceptionHandler(ContestInvitationAlreadyExistsException.class)
+    public ResponseEntity<ErrorResponseDto> handleContestInvitationAlreadyExists(ContestInvitationAlreadyExistsException ex) {
+        ErrorResponseDto errorResponseDto = new ErrorResponseDto(
+                409,
+                "Conflict",
+                ex.getMessage(),
+                LocalDateTime.now()
+        );
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(errorResponseDto);
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponseDto> handleGeneral(Exception ex) {
         ErrorResponseDto errorResponseDto = new ErrorResponseDto(
