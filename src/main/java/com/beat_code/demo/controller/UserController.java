@@ -6,11 +6,9 @@ import com.beat_code.demo.dto.submissionDTOs.SubmissionResponseDto;
 import com.beat_code.demo.dto.userDTOs.UserRequestDto;
 import com.beat_code.demo.dto.userDTOs.UserResponseDto;
 
-import com.beat_code.demo.service.ContestInvitationService;
-import com.beat_code.demo.service.SnippetService;
-import com.beat_code.demo.service.SubmissionService;
+import com.beat_code.demo.dto.userRoleDTOs.UserRoleResponseDto;
+import com.beat_code.demo.service.*;
 
-import com.beat_code.demo.service.UserService;
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.http.ResponseEntity;
@@ -28,6 +26,7 @@ public class UserController {
     private final SnippetService snippetService;
     private final SubmissionService submissionService;
     private final ContestInvitationService contestInvitationService;
+    private final UserRoleService userRoleService;
 
     @GetMapping
     public ResponseEntity<List<UserResponseDto>> getAllUsers() {
@@ -80,6 +79,27 @@ public class UserController {
         List<ContestInvitationResponseDto> invitations =
                 contestInvitationService.getUserInvitations(id);
         return ResponseEntity.ok(invitations);
+    }
+
+    @GetMapping("/{id}/role")
+    public ResponseEntity<UserRoleResponseDto> getUserRole(
+            @PathVariable Long id
+    ) {
+        return ResponseEntity.ok(userRoleService.getUserRole(id));
+    }
+
+    @PatchMapping("/{id}/role/admin")
+    public ResponseEntity<UserRoleResponseDto> makeAdmin(
+            @PathVariable Long id
+    ) {
+        return ResponseEntity.ok(userRoleService.makeAdmin(id));
+    }
+
+    @PatchMapping("/{id}/role/general")
+    public ResponseEntity<UserRoleResponseDto> makeGeneralUser(
+            @PathVariable Long id
+    ) {
+        return ResponseEntity.ok(userRoleService.makeGeneralUser(id));
     }
 
 }
