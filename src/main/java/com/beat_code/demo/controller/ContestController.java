@@ -7,6 +7,9 @@ import com.beat_code.demo.dto.contestDTOs.ContestResponseDto;
 import com.beat_code.demo.dto.contestInvitationDTOs.ContestInvitationResponseDto;
 import com.beat_code.demo.dto.contestParticipantDTOs.ContestParticipantResponseDto;
 
+import com.beat_code.demo.dto.massAccountCreationRequestDTOs.MassAccountCreationRequestRequestDto;
+import com.beat_code.demo.dto.massAccountCreationRequestDTOs.MassAccountCreationRequestResponseDto;
+import com.beat_code.demo.model.MassAccountCreationRequest;
 import com.beat_code.demo.service.*;
 
 import lombok.RequiredArgsConstructor;
@@ -27,6 +30,7 @@ public class ContestController {
     private final ContestClarificationService contestClarificationService;
     private final ContestParticipantService contestParticipantService;
     private final ContestInvitationService contestInvitationService;
+    private final MassAccountCreationRequestService massAccountCreationRequestService;
     
     @GetMapping
     public ResponseEntity<List<ContestResponseDto>> getAllContests() {
@@ -94,6 +98,15 @@ public class ContestController {
         List<ContestInvitationResponseDto> invitations =
                 contestInvitationService.getContestInvitations(id);
         return ResponseEntity.ok(invitations);
+    }
+
+    @GetMapping("/{contestId}/mass-account-creation-request")
+    public ResponseEntity<MassAccountCreationRequestResponseDto> getMassAccountCreationRequestForAContest(
+            @PathVariable Long contestId
+    ) {
+        return ResponseEntity.ok(
+                massAccountCreationRequestService.requestForAContest(contestId)
+        );
     }
 
 }

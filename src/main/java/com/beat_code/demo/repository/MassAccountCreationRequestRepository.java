@@ -6,4 +6,6 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface MassAccountCreationRequestRepository extends JpaRepository<MassAccountCreationRequest, Long> {
+
+    MassAccountCreationRequest findByContest_Id(Long contestId);
 }
