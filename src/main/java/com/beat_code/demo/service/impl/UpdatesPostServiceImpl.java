@@ -26,6 +26,13 @@ public class UpdatesPostServiceImpl implements UpdatesPostService {
     }
 
     @Override
+    public UpdatesPostResponseDto getPostById(Long id) {
+        UpdatesPost post = updatesPostRepository.findById(id)
+                .orElseThrow(() -> new UpdatesPostNotFoundException(id));
+        return UpdatesPostResponseDto.fromUpdatesPost(post);
+    }
+
+    @Override
     public UpdatesPostResponseDto createPost(UpdatesPostRequestDto requestDto) {
         UpdatesPost post = new UpdatesPost();
         post.setPostType(requestDto.getPostType());
@@ -57,5 +64,12 @@ public class UpdatesPostServiceImpl implements UpdatesPostService {
 
         UpdatesPost updatedPost = updatesPostRepository.save(post);
         return UpdatesPostResponseDto.fromUpdatesPost(updatedPost);
+    }
+
+    @Override
+    public void deletePost(Long id) {
+        UpdatesPost post = updatesPostRepository.findById(id)
+                .orElseThrow(() -> new UpdatesPostNotFoundException(id));
+        updatesPostRepository.delete(post);
     }
 }
