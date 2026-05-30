@@ -6,4 +6,8 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface NotificationReadStatusRepository extends JpaRepository<NotificationReadStatus, Long> {
+
+    NotificationReadStatus findByNotification_IdAndUser_Id(Long notificationId, Long userId);
+
+    boolean existsByNotification_IdAndUser_Id(Long notificationId, Long userId);
 }

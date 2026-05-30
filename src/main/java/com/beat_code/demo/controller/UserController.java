@@ -1,6 +1,7 @@
 package com.beat_code.demo.controller;
 
 import com.beat_code.demo.dto.contestInvitationDTOs.ContestInvitationResponseDto;
+import com.beat_code.demo.dto.notificationReadStatusDTOs.NotificationReadStatusResponseDto;
 import com.beat_code.demo.dto.snippetDTOs.SnippetResponseDto;
 import com.beat_code.demo.dto.submissionDTOs.SubmissionResponseDto;
 import com.beat_code.demo.dto.userDTOs.UserRequestDto;
@@ -27,6 +28,7 @@ public class UserController {
     private final SubmissionService submissionService;
     private final ContestInvitationService contestInvitationService;
     private final UserRoleService userRoleService;
+    private final NotificationReadStatusService notificationReadStatusService;
 
     @GetMapping
     public ResponseEntity<List<UserResponseDto>> getAllUsers() {
@@ -100,6 +102,36 @@ public class UserController {
             @PathVariable Long id
     ) {
         return ResponseEntity.ok(userRoleService.makeGeneralUser(id));
+    }
+
+    @PatchMapping("/{userId}/notifications/{notificationId}/status/read")
+    public ResponseEntity<NotificationReadStatusResponseDto> readNotification(
+            @PathVariable Long userId,
+            @PathVariable Long notificationId
+    ) {
+        return ResponseEntity.ok(
+                notificationReadStatusService.readNotification(notificationId, userId)
+        );
+    }
+
+    @PatchMapping("/{userId}/notifications/{notificationId}/status/unread")
+    public ResponseEntity<NotificationReadStatusResponseDto> unreadNotification(
+            @PathVariable Long userId,
+            @PathVariable Long notificationId
+    ) {
+        return ResponseEntity.ok(
+                notificationReadStatusService.unreadNotification(notificationId, userId)
+        );
+    }
+
+    @GetMapping("/{userId}/notifications/{notificationId}/status")
+    public ResponseEntity<NotificationReadStatusResponseDto> getNotificationReadStatus(
+            @PathVariable Long userId,
+            @PathVariable Long notificationId
+    ) {
+        return ResponseEntity.ok(
+                notificationReadStatusService.getNotificationReadStatus(notificationId, userId)
+        );
     }
 
 }
