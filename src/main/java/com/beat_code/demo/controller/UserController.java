@@ -1,15 +1,17 @@
 package com.beat_code.demo.controller;
 
 import com.beat_code.demo.dto.snippetDTOs.SnippetResponseDto;
+import com.beat_code.demo.dto.submissionDTOs.SubmissionResponseDto;
+import com.beat_code.demo.dto.userDTOs.UserRequestDto;
+import com.beat_code.demo.dto.userDTOs.UserResponseDto;
 import com.beat_code.demo.service.SnippetService;
+import com.beat_code.demo.service.SubmissionService;
 
+import com.beat_code.demo.service.UserService;
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -18,7 +20,45 @@ import java.util.List;
 @RequiredArgsConstructor
 public class UserController {
 
+    private final UserService userService;
     private final SnippetService snippetService;
+    private final SubmissionService submissionService;
+
+    @GetMapping
+    public ResponseEntity<List<UserResponseDto>> getAllUsers() {
+        return ResponseEntity.ok(userService.getAllUsers());
+    }
+
+    @GetMapping("/count")
+    public ResponseEntity<Long> getTotalUsersCount() {
+        return ResponseEntity.ok(userService.countUsers());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<UserResponseDto> getUserById(@PathVariable Long id) {
+        return ResponseEntity.ok(userService.getUserById(id));
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<UserResponseDto> updateUser(
+            @PathVariable Long id,
+            @RequestBody UserRequestDto userRequestDto
+    ) {
+        return ResponseEntity.ok(userService.updateUser(id, userRequestDto));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteUser(@PathVariable Long id) {
+        userService.deleteUser(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/{id}/submissions")
+    public ResponseEntity<List<SubmissionResponseDto>> getAllSubmissionsOfAUser(
+            @PathVariable Long id
+    ) {
+        return ResponseEntity.ok(submissionService.getAllSubmissionsOfAUser(id));
+    }
 
     @GetMapping("/{id}/snippets")
     public ResponseEntity<List<SnippetResponseDto>> getAllSnippetsOfAUser(
