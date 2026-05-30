@@ -52,6 +52,17 @@ public class ContestInvitationServiceImpl implements ContestInvitationService {
     }
 
     @Override
+    public List<ContestInvitationResponseDto> getContestInvitations(Long contestId) {
+        contestRepository.findById(contestId)
+                .orElseThrow(() -> new ContestNotFoundException(contestId));
+        
+        return contestInvitationRepository.findByContestId(contestId)
+                .stream()
+                .map(ContestInvitationResponseDto::fromContestInvitation)
+                .toList();
+    }
+
+    @Override
     public List<ContestInvitationResponseDto> getUserInvitations(Long userId) {
         userRepository.findById(userId)
                 .orElseThrow(() -> new UserNotFoundException(userId));
@@ -70,5 +81,13 @@ public class ContestInvitationServiceImpl implements ContestInvitationService {
         invitation.setInvitationStatus(status);
         ContestInvitation updatedInvitation = contestInvitationRepository.save(invitation);
         return ContestInvitationResponseDto.fromContestInvitation(updatedInvitation);
+    }
+
+    @Override
+    public void cancelInvitation(Long invitationId) {
+        ContestInvitation invitation = contestInvitationRepository.findById(invitationId)
+                .orElseThrow(() -> new ContestInvitationNotFoundException(invitationId));
+        
+        contestInvitationRepository.delete(invitation);
     }
 }
