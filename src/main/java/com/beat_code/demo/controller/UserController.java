@@ -1,6 +1,7 @@
 package com.beat_code.demo.controller;
 
 import com.beat_code.demo.dto.contestInvitationDTOs.ContestInvitationResponseDto;
+import com.beat_code.demo.dto.notificationDTOs.NotificationResponseDto;
 import com.beat_code.demo.dto.notificationReadStatusDTOs.NotificationReadStatusResponseDto;
 import com.beat_code.demo.dto.snippetDTOs.SnippetResponseDto;
 import com.beat_code.demo.dto.submissionDTOs.SubmissionResponseDto;
@@ -26,6 +27,7 @@ public class UserController {
     private final UserService userService;
     private final SnippetService snippetService;
     private final SubmissionService submissionService;
+    private final com.beat_code.demo.service.NotificationService notificationService;
     private final ContestInvitationService contestInvitationService;
     private final UserRoleService userRoleService;
     private final NotificationReadStatusService notificationReadStatusService;
@@ -64,6 +66,13 @@ public class UserController {
             @PathVariable Long id
     ) {
         return ResponseEntity.ok(submissionService.getAllSubmissionsOfAUser(id));
+    }
+
+    @GetMapping("/{id}/notifications")
+    public ResponseEntity<List<NotificationResponseDto>> getAllNotificationsOfAUser(
+            @PathVariable Long id
+    ) {
+        return ResponseEntity.ok(notificationService.getAllNotificationsOfAUser(id));
     }
 
     @GetMapping("/{id}/snippets")
