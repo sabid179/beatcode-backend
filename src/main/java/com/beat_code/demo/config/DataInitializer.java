@@ -59,7 +59,7 @@ public class DataInitializer implements CommandLineRunner {
             return;
         }
 
-        // Users (variety)
+        // Users
         User nafiul = User.builder()
                 .name("Md Nafiul Balade")
                 .handle("nafiul")
