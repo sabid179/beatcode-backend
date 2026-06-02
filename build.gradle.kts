@@ -36,6 +36,20 @@ dependencies {
 
 	// Swagger Docs
 	implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.9")
+
+	// Spring Security
+	implementation("org.springframework.boot:spring-boot-starter-security")
+
+	// JWT
+	implementation("io.jsonwebtoken:jjwt-api:0.11.5")
+	runtimeOnly("io.jsonwebtoken:jjwt-impl:0.11.5")
+	runtimeOnly("io.jsonwebtoken:jjwt-jackson:0.11.5")
+
+	// Email
+	implementation("org.springframework.boot:spring-boot-starter-mail")
+
+	// OAuth2
+	implementation("org.springframework.boot:spring-boot-starter-oauth2-client")
 }
 
 tasks.withType<Test> {

@@ -65,6 +65,7 @@ public class DataInitializer implements CommandLineRunner {
                 .handle("nafiul")
                 .email("nafiul@example.com")
                 .passwordHash("password")
+                .authProvider(AuthProvider.LOCAL)
                 .build();
 
         User sabid = User.builder()
@@ -72,6 +73,7 @@ public class DataInitializer implements CommandLineRunner {
                 .handle("sabid")
                 .email("sabid@example.com")
                 .passwordHash("password")
+                .authProvider(AuthProvider.LOCAL)
                 .build();
 
         User sadi = User.builder()
@@ -79,6 +81,7 @@ public class DataInitializer implements CommandLineRunner {
                 .handle("sadi")
                 .email("sadi@example.com")
                 .passwordHash("password")
+                .authProvider(AuthProvider.LOCAL)
                 .build();
 
         User arif = User.builder()
@@ -86,6 +89,7 @@ public class DataInitializer implements CommandLineRunner {
                 .handle("arif")
                 .email("arif@example.com")
                 .passwordHash("password")
+                .authProvider(AuthProvider.LOCAL)
                 .build();
 
         User maria = User.builder()
@@ -93,6 +97,7 @@ public class DataInitializer implements CommandLineRunner {
                 .handle("maria")
                 .email("maria@example.com")
                 .passwordHash("password")
+                .authProvider(AuthProvider.LOCAL)
                 .build();
 
         User pial = User.builder()
@@ -100,6 +105,7 @@ public class DataInitializer implements CommandLineRunner {
                 .handle("pial")
                 .email("pial@example.com")
                 .passwordHash("password")
+                .authProvider(AuthProvider.LOCAL)
                 .build();
 
         userRepository.saveAll(List.of(nafiul, sabid, sadi, arif, maria, pial));
