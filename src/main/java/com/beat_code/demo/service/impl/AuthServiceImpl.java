@@ -106,24 +106,13 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public UserResponseDto getCurrentUser() {
-        Authentication auth =
-                SecurityContextHolder.getContext().getAuthentication();
-
-        if (auth == null) throw new RuntimeException("Unauthenticated");
-
-        UserPrincipal principal = (UserPrincipal) auth.getPrincipal();
-        Long userId = principal.getUser().getId();
-
-        User user = userRepository.findById(userId)
-                .orElseThrow(() -> new UserNotFoundException("User not found"));
-
-        return UserResponseDto.fromUser(user);
+        return UserResponseDto.fromUser(getUser());
     }
 
     @Override
     public void forgotPassword(ForgotPasswordRequestDto dto) {
         if (!userRepository.existsByEmail(dto.getEmail())) {
-            throw new UserNotFoundException(dto.getEmail());
+            throw new UserNotFoundException(dto.getEmail(), true);
         }
 
         User user = userRepository.findByEmail(dto.getEmail());
@@ -162,16 +151,7 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public void changePassword(ChangePasswordRequestDto requestDto) {
 
-        Authentication auth =
-                SecurityContextHolder.getContext().getAuthentication();
-
-        if (auth == null) throw new RuntimeException("Unauthenticated");
-
-        UserPrincipal principal = (UserPrincipal) auth.getPrincipal();
-        Long userId = principal.getUser().getId();
-
-        User user = userRepository.findById(userId)
-                .orElseThrow(() -> new UserNotFoundException(userId));
+        User user = getUser();
 
         if (!passwordEncoder.matches(
                 requestDto.getOldPassword(),
@@ -200,6 +180,19 @@ public class AuthServiceImpl implements AuthService {
         userRepository.save(user);
 
         verificationTokenRepository.delete(vt);
+    }
+
+    private User getUser() {
+        Authentication auth =
+                SecurityContextHolder.getContext().getAuthentication();
+
+        if (auth == null) throw new RuntimeException("Unauthenticated");
+
+        UserPrincipal principal = (UserPrincipal) auth.getPrincipal();
+        Long userId = principal.getUser().getId();
+
+        return userRepository.findById(userId)
+                .orElseThrow(() -> new UserNotFoundException(userId));
     }
 
 }

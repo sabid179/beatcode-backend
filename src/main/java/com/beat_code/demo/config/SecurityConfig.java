@@ -62,7 +62,9 @@ public class SecurityConfig {
                                 "/api/auth/reset-password",
                                 "/api/auth/activate-account",
                                 "/api/health",
-                                "/swagger-ui/index.html"
+                                "/swagger-ui/**",
+                                "/swagger-ui.html",
+                                "/v3/api-docs/**"
                         ).permitAll()
                         .requestMatchers(
                                 "/api/collaborators",
