@@ -54,10 +54,6 @@ public class UserServiceImpl implements UserService {
             user.setEmail(userRequestDto.getEmail());
         }
 
-        if (userRequestDto.getPasswordHash() != null) {
-            user.setPasswordHash(userRequestDto.getPasswordHash());
-        }
-
         if (userRequestDto.getAccountStatus() != null) {
             user.setAccountStatus(userRequestDto.getAccountStatus());
         }

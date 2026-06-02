@@ -1,6 +1,7 @@
 package com.beat_code.demo.model;
 
 import com.beat_code.demo.model.enums.AccountStatus;
+import com.beat_code.demo.model.enums.AuthProvider;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -29,8 +30,12 @@ public class User {
     @Column(unique = true, nullable = false)
     private String email;
 
-    @Column(name = "password_hash", nullable = false)
+    @Column(name = "password_hash")
     private String passwordHash;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private AuthProvider authProvider;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "account_status")
