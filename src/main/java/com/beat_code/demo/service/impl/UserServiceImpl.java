@@ -54,10 +54,6 @@ public class UserServiceImpl implements UserService {
             user.setEmail(userRequestDto.getEmail());
         }
 
-        if (userRequestDto.getAccountStatus() != null) {
-            user.setAccountStatus(userRequestDto.getAccountStatus());
-        }
-
         User updatedUser = userRepository.save(user);
         return UserResponseDto.fromUser(updatedUser);
     }

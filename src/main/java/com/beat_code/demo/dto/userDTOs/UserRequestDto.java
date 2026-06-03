@@ -14,5 +14,4 @@ public class UserRequestDto {
     private String handle;
     private String email;
     private String password;
-    private AccountStatus accountStatus;
 }
