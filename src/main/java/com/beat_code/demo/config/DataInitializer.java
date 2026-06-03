@@ -3,13 +3,16 @@ package com.beat_code.demo.config;
 import com.beat_code.demo.model.*;
 import com.beat_code.demo.model.enums.*;
 import com.beat_code.demo.repository.*;
+import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
 @Component
+@RequiredArgsConstructor
 public class DataInitializer implements CommandLineRunner {
 
     private final UserRepository userRepository;
@@ -30,27 +33,7 @@ public class DataInitializer implements CommandLineRunner {
     private final ContestClarificationRepository contestClarificationRepository;
     private final ContestApprovalRequestRepository contestApprovalRequestRepository;
     private final MassAccountCreationRequestRepository massAccountCreationRequestRepository;
-
-       public DataInitializer(UserRepository userRepository, ProblemRepository problemRepository, ContestRepository contestRepository, SubmissionRepository submissionRepository, ProfileRepository profileRepository, UserRoleRepository userRoleRepository, SnippetRepository snippetRepository, TestCaseRepository testCaseRepository, UpdatesPostRepository updatesPostRepository, NotificationRepository notificationRepository, NotificationReadStatusRepository notificationReadStatusRepository, CollaboratorRepository collaboratorRepository, ContestProblemRepository contestProblemRepository, ContestParticipantRepository contestParticipantRepository, ContestInvitationRepository contestInvitationRepository, ContestClarificationRepository contestClarificationRepository, ContestApprovalRequestRepository contestApprovalRequestRepository, MassAccountCreationRequestRepository massAccountCreationRequestRepository) {
-        this.userRepository = userRepository;
-        this.problemRepository = problemRepository;
-        this.contestRepository = contestRepository;
-        this.submissionRepository = submissionRepository;
-        this.profileRepository = profileRepository;
-        this.userRoleRepository = userRoleRepository;
-        this.snippetRepository = snippetRepository;
-        this.testCaseRepository = testCaseRepository;
-        this.updatesPostRepository = updatesPostRepository;
-        this.notificationRepository = notificationRepository;
-        this.notificationReadStatusRepository = notificationReadStatusRepository;
-        this.collaboratorRepository = collaboratorRepository;
-        this.contestProblemRepository = contestProblemRepository;
-        this.contestParticipantRepository = contestParticipantRepository;
-        this.contestInvitationRepository = contestInvitationRepository;
-        this.contestClarificationRepository = contestClarificationRepository;
-        this.contestApprovalRequestRepository = contestApprovalRequestRepository;
-        this.massAccountCreationRequestRepository = massAccountCreationRequestRepository;
-    }
+    private final PasswordEncoder passwordEncoder;
 
     @Override
     public void run(String... args) throws Exception {
@@ -59,53 +42,61 @@ public class DataInitializer implements CommandLineRunner {
             return;
         }
 
+        String encodedPassword = passwordEncoder.encode("password");
+
         // Users
         User nafiul = User.builder()
                 .name("Md Nafiul Balade")
                 .handle("nafiul")
                 .email("nafiul@example.com")
-                .passwordHash("password")
+                .passwordHash(encodedPassword)
                 .authProvider(AuthProvider.LOCAL)
+                .accountStatus(AccountStatus.ACTIVE)
                 .build();
 
         User sabid = User.builder()
                 .name("Md Rakibul Islam Sabid")
                 .handle("sabid")
                 .email("sabid@example.com")
-                .passwordHash("password")
+                .passwordHash(encodedPassword)
                 .authProvider(AuthProvider.LOCAL)
+                .accountStatus(AccountStatus.ACTIVE)
                 .build();
 
         User sadi = User.builder()
                 .name("Saif Kabir Sadi")
                 .handle("sadi")
                 .email("sadi@example.com")
-                .passwordHash("password")
+                .passwordHash(encodedPassword)
                 .authProvider(AuthProvider.LOCAL)
+                .accountStatus(AccountStatus.ACTIVE)
                 .build();
 
         User arif = User.builder()
                 .name("Arif Hossain")
                 .handle("arif")
                 .email("arif@example.com")
-                .passwordHash("password")
+                .passwordHash(encodedPassword)
                 .authProvider(AuthProvider.LOCAL)
+                .accountStatus(AccountStatus.ACTIVE)
                 .build();
 
         User maria = User.builder()
                 .name("Maria Gomez")
                 .handle("maria")
                 .email("maria@example.com")
-                .passwordHash("password")
+                .passwordHash(encodedPassword)
                 .authProvider(AuthProvider.LOCAL)
+                .accountStatus(AccountStatus.ACTIVE)
                 .build();
 
         User pial = User.builder()
                 .name("Pial Islam")
                 .handle("pial")
                 .email("pial@example.com")
-                .passwordHash("password")
+                .passwordHash(encodedPassword)
                 .authProvider(AuthProvider.LOCAL)
+                .accountStatus(AccountStatus.INACTIVE)
                 .build();
 
         userRepository.saveAll(List.of(nafiul, sabid, sadi, arif, maria, pial));

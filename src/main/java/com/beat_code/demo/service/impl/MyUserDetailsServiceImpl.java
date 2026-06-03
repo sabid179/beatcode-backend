@@ -1,5 +1,6 @@
 package com.beat_code.demo.service.impl;
 
+import com.beat_code.demo.exception.customExceptions.notFoundExceptions.UserNotFoundException;
 import com.beat_code.demo.model.User;
 import com.beat_code.demo.repository.UserRepository;
 import com.beat_code.demo.security.UserPrincipal;
@@ -10,7 +11,6 @@ import lombok.RequiredArgsConstructor;
 
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -21,12 +21,13 @@ public class MyUserDetailsServiceImpl implements UserDetailsService {
     private final UserRoleService userRoleService;
 
     @Override
-    public UserDetails loadUserByUsername(String userIdStr) {
+    public UserDetails loadUserByUsername(String email) {
 
-        Long userId = Long.parseLong(userIdStr);
+        if (!userRepository.existsByEmail(email)) {
+            throw new UserNotFoundException(email, true);
+        }
 
-        User user = userRepository.findById(userId)
-                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+        User user = userRepository.findByEmail(email);
 
         return new UserPrincipal(
                 user,

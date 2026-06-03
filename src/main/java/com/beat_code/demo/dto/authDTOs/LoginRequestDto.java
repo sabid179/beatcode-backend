@@ -9,6 +9,6 @@ import lombok.*;
 @Builder
 public class LoginRequestDto {
 
-    private String handle;
+    private String email;
     private String password;
 }
