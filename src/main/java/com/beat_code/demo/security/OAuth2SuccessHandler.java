@@ -1,14 +1,13 @@
 package com.beat_code.demo.security;
 
 import com.beat_code.demo.model.User;
+import com.beat_code.demo.model.enums.AccountStatus;
+import com.beat_code.demo.model.enums.AuthProvider;
 import com.beat_code.demo.repository.UserRepository;
-
 import com.beat_code.demo.service.JwtService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-
 import lombok.RequiredArgsConstructor;
-
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.oauth2.core.user.OAuth2User;
@@ -21,8 +20,8 @@ import java.io.IOException;
 @RequiredArgsConstructor
 public class OAuth2SuccessHandler implements AuthenticationSuccessHandler {
 
-    private final JwtService jwtService;
     private final UserRepository userRepository;
+    private final JwtService jwtService;
 
     @Value("${app.frontend.url}")
     private String frontendUrl;
@@ -36,13 +35,26 @@ public class OAuth2SuccessHandler implements AuthenticationSuccessHandler {
 
         OAuth2User oauthUser = (OAuth2User) authentication.getPrincipal();
         String email = oauthUser.getAttribute("email");
+        String name = oauthUser.getAttribute("name");
 
         User user = userRepository.findByEmail(email);
+
+        if (user == null) {
+            user = User.builder()
+                    .email(email)
+                    .name(name)
+                    .handle(email.split("@")[0])
+                    .authProvider(AuthProvider.GOOGLE)
+                    .accountStatus(AccountStatus.ACTIVE)
+                    .passwordHash("")
+                    .build();
+            user = userRepository.save(user);
+        }
+
         String token = jwtService.generateToken(user.getEmail());
 
         response.sendRedirect(
-                frontendUrl + "/oauth-success?token=" + token
+                frontendUrl + "/oauth-success?token=" + token + "&userId=" + user.getId()
         );
     }
-
 }
