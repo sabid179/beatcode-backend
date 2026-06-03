@@ -21,9 +21,9 @@ public class JwtServiceImpl implements JwtService {
     @Value("${jwt.secret}")
     private String SECRET_KEY;
 
-    public String generateToken(Long userId) {
+    public String generateToken(String email) {
         return Jwts.builder()
-                .setSubject(String.valueOf(userId))
+                .setSubject(email)
                 .setIssuedAt(new Date())
                 .setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60))
                 .signWith(getKey(), SignatureAlgorithm.HS256)
@@ -52,13 +52,13 @@ public class JwtServiceImpl implements JwtService {
         }
     }
 
-    public Long extractUserId(String token) {
-        return Long.parseLong(extractClaim(token, Claims::getSubject));
+    public String extractEmail(String token) {
+        return extractClaim(token, Claims::getSubject);
     }
 
 
-    public boolean validateToken(String token, Long userId) {
-        return extractUserId(token).equals(userId)
+    public boolean validateToken(String token, String email) {
+        return extractEmail(token).equals(email)
                 && !isTokenExpired(token);
     }
 

@@ -2,8 +2,8 @@ package com.beat_code.demo.security;
 
 import com.beat_code.demo.model.User;
 import com.beat_code.demo.repository.UserRepository;
-import com.beat_code.demo.service.JwtService;
 
+import com.beat_code.demo.service.JwtService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
@@ -38,7 +38,7 @@ public class OAuth2SuccessHandler implements AuthenticationSuccessHandler {
         String email = oauthUser.getAttribute("email");
 
         User user = userRepository.findByEmail(email);
-        String token = jwtService.generateToken(user.getId());
+        String token = jwtService.generateToken(user.getEmail());
 
         response.sendRedirect(
                 frontendUrl + "/oauth-success?token=" + token

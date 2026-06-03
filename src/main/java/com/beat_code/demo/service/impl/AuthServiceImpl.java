@@ -91,7 +91,7 @@ public class AuthServiceImpl implements AuthService {
         Authentication authentication =
                 authenticationManager.authenticate(
                         new UsernamePasswordAuthenticationToken(
-                                dto.getHandle(),
+                                dto.getEmail(),
                                 dto.getPassword()
                         )
                 );
@@ -99,7 +99,7 @@ public class AuthServiceImpl implements AuthService {
         UserPrincipal principal = (UserPrincipal) authentication.getPrincipal();
         User user = principal.getUser();
 
-        String token = jwtService.generateToken(user.getId());
+        String token = jwtService.generateToken(user.getEmail());
 
         return UserResponseDto.fromUserWithToken(user, token);
     }
@@ -189,10 +189,13 @@ public class AuthServiceImpl implements AuthService {
         if (auth == null) throw new RuntimeException("Unauthenticated");
 
         UserPrincipal principal = (UserPrincipal) auth.getPrincipal();
-        Long userId = principal.getUser().getId();
+        String email = principal.getUser().getEmail();
 
-        return userRepository.findById(userId)
-                .orElseThrow(() -> new UserNotFoundException(userId));
+        if (userRepository.existsByEmail(email)) {
+            return userRepository.findByEmail(email);
+        } else {
+            throw new UserNotFoundException(email, true);
+        }
     }
 
 }

@@ -23,34 +23,28 @@ public class UpdatesPostDataInitializer implements CommandLineRunner {
     @Override
     public void run(String... args) {
         seedPostIfMissing(
-                1L,
                 PostType.ANNOUNCEMENT,
                 "Welcome to BeatCode",
                 "Platform seeded with sample data."
         );
 
         seedPostIfMissing(
-                2L,
                 PostType.INFORMATION,
                 "New problems added",
                 "Several beginner-friendly problems now available."
         );
     }
 
-    private void seedPostIfMissing(Long id, PostType postType, String postTitle, String postDescription) {
-        if (updatesPostRepository.existsById(id)) {
-            return;
-        }
+    private void seedPostIfMissing(PostType postType, String postTitle, String postDescription) {
 
         LocalDateTime now = LocalDateTime.now();
         Timestamp timestamp = Timestamp.valueOf(now);
 
         jdbcTemplate.update(
                 """
-                        insert into updates_post (id, post_type, post_title, post_description, image_url, action_url, created_at, updated_at)
-                        values (?, ?, ?, ?, ?, ?, ?, ?)
+                        insert into updates_post (post_type, post_title, post_description, image_url, action_url, created_at, updated_at)
+                        values (?, ?, ?, ?, ?, ?, ?)
                         """,
-                id,
                 postType.name(),
                 postTitle,
                 postDescription,

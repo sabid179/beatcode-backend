@@ -1,12 +1,10 @@
 package com.beat_code.demo.service;
 
-import java.util.Date;
-
 public interface JwtService {
 
-    String generateToken(Long userId);
+    String generateToken(String email);
 
-    Long extractUserId(String token);
+    String extractEmail(String token);
 
-    boolean validateToken(String token, Long userId);
+    boolean validateToken(String token, String email);
 }

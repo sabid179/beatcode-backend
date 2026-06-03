@@ -38,7 +38,7 @@ public class UserPrincipal implements UserDetails {
 
     @Override
     public String getUsername() {
-        return user.getHandle();
+        return user.getEmail();
     }
 
     @Override

@@ -4,8 +4,8 @@ import com.beat_code.demo.model.User;
 import com.beat_code.demo.model.enums.AccountStatus;
 import com.beat_code.demo.model.enums.AuthProvider;
 import com.beat_code.demo.repository.UserRepository;
-import com.beat_code.demo.service.JwtService;
 
+import com.beat_code.demo.service.JwtService;
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -51,7 +51,7 @@ public class CustomOAuth2UserService extends DefaultOAuth2UserService {
             user = userRepository.save(user);
         }
 
-        String token = jwtService.generateToken(user.getId());
+        String token = jwtService.generateToken(user.getEmail());
 
         Map<String, Object> attributes = new HashMap<>(oauthUser.getAttributes());
         attributes.put("token", token);
