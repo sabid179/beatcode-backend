@@ -39,7 +39,7 @@ public class TestCaseController {
     @PatchMapping("{id}")
     public ResponseEntity<TestCaseResponseDto> updateTestCase(
             @PathVariable Long id,
-            TestCaseUpdateRequestDto testCaseUpdateRequestDto
+            @RequestBody TestCaseUpdateRequestDto testCaseUpdateRequestDto
     ) {
         TestCaseResponseDto responseDto = testCaseService.updateATestCase(id, testCaseUpdateRequestDto);
         return ResponseEntity.ok(responseDto);

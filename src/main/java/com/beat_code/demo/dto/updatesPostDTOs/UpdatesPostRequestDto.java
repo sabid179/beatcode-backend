@@ -15,4 +15,6 @@ public class UpdatesPostRequestDto {
     private String postTitle;
     private String postDescription;
     private String imageUrl;
+
+    private String actionUrl;
 }
