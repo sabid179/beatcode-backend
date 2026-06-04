@@ -6,6 +6,7 @@ import com.beat_code.demo.repository.VerificationTokenRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 
@@ -17,6 +18,7 @@ public class TokenCleanupSchedulerImpl {
     private final VerificationTokenRepository verificationTokenRepository;
 
     @Scheduled(fixedRate = 900000)
+    @Transactional
     public void cleanExpiredTokens() {
 
         LocalDateTime now = LocalDateTime.now();

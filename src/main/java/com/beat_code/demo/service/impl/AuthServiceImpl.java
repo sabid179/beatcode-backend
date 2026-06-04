@@ -59,6 +59,14 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public UserResponseDto register(UserRequestDto dto) {
 
+        if (userRepository.existsByHandle(dto.getHandle())) {
+            throw new RuntimeException("Handle already exists");
+        }
+
+        if (userRepository.existsByEmail(dto.getEmail())) {
+            throw new RuntimeException("Email already exists");
+        }
+
         User user = User.builder()
                 .name(dto.getName())
                 .handle(dto.getHandle())
