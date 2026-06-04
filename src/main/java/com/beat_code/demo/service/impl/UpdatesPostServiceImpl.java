@@ -44,6 +44,7 @@ public class UpdatesPostServiceImpl implements UpdatesPostService {
         post.setPostTitle(requestDto.getPostTitle());
         post.setPostDescription(requestDto.getPostDescription());
         post.setImageUrl(requestDto.getImageUrl());
+        post.setActionUrl(requestDto.getActionUrl());
 
         UpdatesPost updatedPost = updatesPostRepository.save(post);
         return UpdatesPostResponseDto.fromUpdatesPost(updatedPost);
@@ -68,6 +69,10 @@ public class UpdatesPostServiceImpl implements UpdatesPostService {
 
         if (requestDto.getImageUrl() != null) {
             post.setImageUrl(requestDto.getImageUrl());
+        }
+
+        if (requestDto.getActionUrl() != null) {
+            post.setActionUrl(requestDto.getActionUrl());
         }
 
         UpdatesPost updatedPost = updatesPostRepository.save(post);

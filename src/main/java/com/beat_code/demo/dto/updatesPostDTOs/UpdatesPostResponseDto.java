@@ -18,6 +18,7 @@ public class UpdatesPostResponseDto {
     private String postTitle;
     private String postDescription;
 
+    private String actionUrl;
     private String imageUrl;
 
     private LocalDateTime createdAt;
@@ -29,6 +30,7 @@ public class UpdatesPostResponseDto {
         responseDto.postType = updatesPost.getPostType();
         responseDto.postTitle = updatesPost.getPostTitle();
         responseDto.postDescription = updatesPost.getPostDescription();
+        responseDto.actionUrl = updatesPost.getActionUrl();
         responseDto.imageUrl = updatesPost.getImageUrl();
         responseDto.createdAt = updatesPost.getCreatedAt();
         responseDto.updatedAt = updatesPost.getUpdatedAt();
