@@ -1,8 +1,10 @@
 package com.beat_code.demo.security;
 
+import com.beat_code.demo.model.Profile;
 import com.beat_code.demo.model.User;
 import com.beat_code.demo.model.enums.AccountStatus;
 import com.beat_code.demo.model.enums.AuthProvider;
+import com.beat_code.demo.repository.ProfileRepository;
 import com.beat_code.demo.repository.UserRepository;
 import com.beat_code.demo.service.JwtService;
 import jakarta.servlet.http.HttpServletRequest;
@@ -21,6 +23,7 @@ import java.io.IOException;
 public class OAuth2SuccessHandler implements AuthenticationSuccessHandler {
 
     private final UserRepository userRepository;
+    private final ProfileRepository profileRepository;
     private final JwtService jwtService;
 
     @Value("${app.frontend.url}")
@@ -49,6 +52,20 @@ public class OAuth2SuccessHandler implements AuthenticationSuccessHandler {
                     .passwordHash("")
                     .build();
             user = userRepository.save(user);
+        }
+
+        if (!profileRepository.existsByUser_Id(user.getId())) {
+            Profile profile = Profile.builder()
+                    .user(user)
+                    .solvePoints(0)
+                    .contributionPoints(0)
+                    .bio("")
+                    .institution("")
+                    .city("")
+                    .country("")
+                    .avatarUrl("https://ui-avatars.com/api/?name=" + name.replace(" ", "+") + "&background=6366f1&color=fff&size=200")
+                    .build();
+            profileRepository.save(profile);
         }
 
         String token = jwtService.generateToken(user.getEmail());

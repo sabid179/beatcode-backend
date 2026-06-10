@@ -17,6 +17,7 @@ import com.beat_code.demo.repository.ContestRepository;
 import com.beat_code.demo.repository.MassAccountCreationRequestRepository;
 import com.beat_code.demo.repository.UserRepository;
 
+import com.beat_code.demo.service.EmailService;
 import com.beat_code.demo.service.MassAccountCreationRequestService;
 
 import jakarta.transaction.Transactional;
@@ -33,6 +34,7 @@ public class MassAccountCreationRequestServiceImpl implements MassAccountCreatio
     private final MassAccountCreationRequestRepository massAccountCreationRequestRepository;
     private final ContestRepository contestRepository;
     private final UserRepository userRepository;
+    private final EmailService emailService;
 
     @Override
     public MassAccountCreationRequestResponseDto createRequest(
@@ -89,34 +91,43 @@ public class MassAccountCreationRequestServiceImpl implements MassAccountCreatio
                         .orElseThrow(
                                 () -> new MassAccountCreationRequestNotFoundException(id)
                         );
+//
+//        if (requestDto.getRequestStatus() == RequestStatus.ACCEPTED) {
+//            try {
+//                String csv = request.getCsv();
+//
+//                List<User> users = new ArrayList<>();
+//
+//                for (String line : csv.split("\n")) {
+//                    String[] u = line.split(",");
+//
+//                    User user = User.builder()
+//                            .name(u[0])
+//                            .handle(u[1])
+//                            .email(u[2])
+//                            .passwordHash(u[3])
+//                            .accountStatus(AccountStatus.ACTIVE)
+//                            .build();
+//
+//                    users.add(user);
+//                }
+//
+//                userRepository.saveAll(users);
+//            } catch (Exception e) {
+//                throw new RuntimeException("Mass Account Creation Failed!");
+//            }
+//        }
 
-        if (requestDto.getRequestStatus() == RequestStatus.ACCEPTED) {
-            try {
-                String csv = request.getCsv();
+//        request.setRequestStatus(requestDto.getRequestStatus());
 
-                List<User> users = new ArrayList<>();
 
-                for (String line : csv.split("\n")) {
-                    String[] u = line.split(",");
+        emailService.send(
+                request.getContest().getHost().getEmail(),
+                "Mass Account Created",
+                "Your contest will be approved soon!"
+        );
 
-                    User user = User.builder()
-                            .name(u[0])
-                            .handle(u[1])
-                            .email(u[2])
-                            .passwordHash(u[3])
-                            .accountStatus(AccountStatus.ACTIVE)
-                            .build();
-
-                    users.add(user);
-                }
-
-                userRepository.saveAll(users);
-            } catch (Exception e) {
-                throw new RuntimeException("Mass Account Creation Failed!");
-            }
-        }
-
-        request.setRequestStatus(requestDto.getRequestStatus());
+        request.setRequestStatus(RequestStatus.ACCEPTED);
         MassAccountCreationRequest saved = massAccountCreationRequestRepository.save(request);
 
         return MassAccountCreationRequestResponseDto

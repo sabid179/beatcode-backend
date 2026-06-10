@@ -88,8 +88,7 @@ public class SecurityConfig {
                                 "/api/notifications",
                                 "/api/notifications/{id}",
                                 "/api/users/{userId}/role/admin",
-                                "/api/users/{userId}/role/general",
-                                "/api/users"
+                                "/api/users/{userId}/role/general"
                         ).hasRole("ADMIN")
                         .anyRequest().authenticated())
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)

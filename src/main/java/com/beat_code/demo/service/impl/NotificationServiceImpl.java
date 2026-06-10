@@ -8,14 +8,15 @@ import com.beat_code.demo.exception.customExceptions.notFoundExceptions.UserNotF
 import com.beat_code.demo.model.Contest;
 import com.beat_code.demo.model.Notification;
 import com.beat_code.demo.model.User;
-import com.beat_code.demo.repository.ContestRepository;
-import com.beat_code.demo.repository.NotificationRepository;
-import com.beat_code.demo.repository.UserRepository;
+import com.beat_code.demo.repository.*;
 import com.beat_code.demo.service.NotificationService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -24,6 +25,8 @@ public class NotificationServiceImpl implements NotificationService {
     private final NotificationRepository notificationRepository;
     private final UserRepository userRepository;
     private final ContestRepository contestRepository;
+    private final ContestParticipantRepository contestParticipantRepository;
+    private final ContestProblemRepository contestProblemRepository;
 
     @Override
     public NotificationResponseDto createNotification(NotificationRequestDto notificationRequestDto) {
@@ -54,10 +57,30 @@ public class NotificationServiceImpl implements NotificationService {
         userRepository.findById(userId)
                 .orElseThrow(() -> new UserNotFoundException(userId));
 
-        return notificationRepository.findByUser_Id(userId)
-                .stream()
+        // Get all contest IDs where user is involved
+        Set<Long> allContestIds = new HashSet<>();
+
+        // 1. User as contest participant
+        List<Long> participantContestIds = contestParticipantRepository.findContestIdsByParticipantId(userId);
+        allContestIds.addAll(participantContestIds);
+
+        // 2. User as contest host
+        List<Long> hostContestIds = contestRepository.findContestIdsByHostId(userId);
+        allContestIds.addAll(hostContestIds);
+
+        // 3. User as problem setter (in contests)
+        List<Long> setterContestIds = contestProblemRepository.findContestIdsBySetterId(userId);
+        allContestIds.addAll(setterContestIds);
+
+        // Get all notifications for the user
+        List<Notification> notifications = notificationRepository.findNotificationsForUser(userId, allContestIds);
+
+        // Sort by createdAt descending (newest first)
+        notifications.sort((a, b) -> b.getCreatedAt().compareTo(a.getCreatedAt()));
+
+        return notifications.stream()
                 .map(NotificationResponseDto::fromNotification)
-                .toList();
+                .collect(Collectors.toList());
     }
 
     @Override
