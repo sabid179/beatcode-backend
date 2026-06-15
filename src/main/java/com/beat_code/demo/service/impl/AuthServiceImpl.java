@@ -10,6 +10,7 @@ import com.beat_code.demo.dto.userDTOs.UserResponseDto;
 
 import com.beat_code.demo.exception.customExceptions.notFoundExceptions.UserNotFoundException;
 
+import com.beat_code.demo.model.Profile;
 import com.beat_code.demo.model.User;
 import com.beat_code.demo.model.PasswordResetToken;
 import com.beat_code.demo.model.VerificationToken;
@@ -18,6 +19,7 @@ import com.beat_code.demo.model.enums.AccountStatus;
 import com.beat_code.demo.model.enums.AuthProvider;
 
 import com.beat_code.demo.repository.PasswordResetTokenRepository;
+import com.beat_code.demo.repository.ProfileRepository;
 import com.beat_code.demo.repository.UserRepository;
 import com.beat_code.demo.repository.VerificationTokenRepository;
 
@@ -45,6 +47,7 @@ public class AuthServiceImpl implements AuthService {
     private final UserRepository userRepository;
     private final PasswordResetTokenRepository passwordResetTokenRepository;
     private final VerificationTokenRepository verificationTokenRepository;
+    private final ProfileRepository profileRepository;
 
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
@@ -77,6 +80,17 @@ public class AuthServiceImpl implements AuthService {
                 .build();
 
         User savedUser = userRepository.save(user);
+
+        Profile profile = Profile.builder()
+                .user(user)
+                .bio("")
+                .city("")
+                .country("")
+                .contributionPoints(0)
+                .solvePoints(0)
+                .institution("").build();
+
+        profileRepository.save(profile);
 
         VerificationToken token =
                 tokenService.createVerificationToken(savedUser);

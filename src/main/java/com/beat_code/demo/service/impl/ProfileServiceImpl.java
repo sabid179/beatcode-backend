@@ -22,15 +22,21 @@ public class ProfileServiceImpl implements ProfileService {
 
     @Override
     public ProfileResponseDto getProfile(Long userId) {
-        Profile profile = profileRepository.findById(userId)
-                .orElseThrow(() -> new ProfileNotFoundException(userId));
+        if (!profileRepository.existsByUser_Id(userId)) {
+            throw new ProfileNotFoundException(userId);
+        }
+
+        Profile profile = profileRepository.findByUser_Id(userId);
         return ProfileResponseDto.fromProfile(profile);
     }
 
     @Override
     public ProfileResponseDto updateProfile(Long userId, ProfileRequestDto profileRequestDto) {
-        Profile profile = profileRepository.findById(userId)
-                .orElseThrow(() -> new ProfileNotFoundException(userId));
+        if (!profileRepository.existsByUser_Id(userId)) {
+            throw new ProfileNotFoundException(userId);
+        }
+
+        Profile profile = profileRepository.findByUser_Id(userId);
 
         if (profileRequestDto.getAvatarUrl() != null) {
             profile.setAvatarUrl(profileRequestDto.getAvatarUrl());
