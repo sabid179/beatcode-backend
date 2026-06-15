@@ -8,15 +8,11 @@ import com.beat_code.demo.exception.customExceptions.notFoundExceptions.ProblemN
 import com.beat_code.demo.exception.customExceptions.notFoundExceptions.SubmissionNotFoundException;
 import com.beat_code.demo.exception.customExceptions.notFoundExceptions.UserNotFoundException;
 
-import com.beat_code.demo.model.Contest;
-import com.beat_code.demo.model.Problem;
-import com.beat_code.demo.model.Submission;
-import com.beat_code.demo.model.User;
+import com.beat_code.demo.model.*;
 
-import com.beat_code.demo.repository.ContestRepository;
-import com.beat_code.demo.repository.ProblemRepository;
-import com.beat_code.demo.repository.SubmissionRepository;
-import com.beat_code.demo.repository.UserRepository;
+import com.beat_code.demo.model.enums.ProblemDifficulty;
+import com.beat_code.demo.model.enums.Verdict;
+import com.beat_code.demo.repository.*;
 
 import com.beat_code.demo.service.SubmissionService;
 
@@ -34,6 +30,7 @@ public class SubmissionServiceImpl implements SubmissionService {
     private final ProblemRepository problemRepository;
     private final ContestRepository contestRepository;
     private final UserRepository userRepository;
+    private final ProfileRepository profileRepository;
 
     @Override
     public SubmissionResponseDto createSubmission(SubmissionRequestDto submissionRequestDto) {
@@ -56,6 +53,19 @@ public class SubmissionServiceImpl implements SubmissionService {
         submission.setLanguageCode(submissionRequestDto.getLanguageCode());
         submission.setSolutionCode(submissionRequestDto.getSolutionCode());
         submission.setVerdict(submissionRequestDto.getVerdict());
+
+        if (submissionRequestDto.getVerdict() == Verdict.ACCEPTED) {
+            Profile profile = profileRepository.findByUser_Id(user.getId());
+            if (problem.getDifficulty() == ProblemDifficulty.EASY) {
+                profile.setSolvePoints(profile.getSolvePoints() + 10);
+            } else if (problem.getDifficulty() == ProblemDifficulty.MEDIUM) {
+                profile.setSolvePoints(profile.getSolvePoints() + 20);
+            } else {
+                profile.setSolvePoints(profile.getSolvePoints() + 30);
+            }
+            profileRepository.save(profile);
+        }
+
         submission.setExecutionTime(submissionRequestDto.getExecutionTime());
         submission.setMemoryUsage(submissionRequestDto.getMemoryUsage());
         submission.setSubmittedAt(LocalDateTime.now());

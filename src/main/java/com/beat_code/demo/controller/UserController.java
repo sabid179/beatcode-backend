@@ -57,6 +57,8 @@ public class UserController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteUser(@PathVariable Long id) {
+        System.out.println("reached");
+
         userService.deleteUser(id);
         return ResponseEntity.noContent().build();
     }
